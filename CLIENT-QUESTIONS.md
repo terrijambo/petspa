@@ -67,14 +67,29 @@ Confirm whether Sheila is still associated with the business.
 The contact page has a **"Payment Options:"** heading with nothing underneath
 it. What do you accept — cash, check, cards, Venmo?
 
-## 6. Hours
+## 6. Where should booking requests go?
+
+There is a `/book` page now — it collects the service, the dog, the coat, a
+preferred date and any notes. Because the business has **no published email
+address** and books by phone, submitting the form currently assembles the
+request into a tidy summary the customer can read out on the phone or copy,
+with a **Call** button next to it. Nothing is silently dropped.
+
+If you want requests to arrive on their own instead, we need one of:
+
+- **An email address** for the salon — then the form can send straight there
+- Or a form endpoint (Formspree, Resend, etc.)
+
+Either is roughly a ten-minute change.
+
+## 7. Hours
 
 Currently listed only as **"By appointment only."** If there are days or hours
 you're reachable by phone, those are worth publishing — it's the single most
 common thing people search for, and Google is currently showing "Add business
 hours" on your listing.
 
-## 7. Photography
+## 8. Photography
 
 The photos on the current site are served at about 640px at most, and several
 are much smaller. They're used at native size on the new site so nothing looks
@@ -82,7 +97,7 @@ soft, but the layout would open up a lot with a set of modern phone photos —
 even a dozen recent grooms shot on an iPhone would be a significant upgrade,
 especially for the hero.
 
-## 8. Google Business Profile
+## 9. Google Business Profile
 
 The listing says **"Own this business?"** and is missing hours. Claiming it and
 adding hours, photos and the new website link is the highest-value hour of work

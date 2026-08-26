@@ -115,10 +115,10 @@ export function Hero() {
               Call {BUSINESS.phone}
             </a>
             <Link
-              href="/gallery"
+              href="/book"
               className="group inline-flex items-center gap-2 border-b border-cream/30 pb-1 text-sm font-medium tracking-wide transition-colors hover:border-gold hover:text-gold"
             >
-              See their work
+              Request an appointment
               <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">
                 →
               </span>

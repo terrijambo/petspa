@@ -13,6 +13,7 @@ site is a phone call.
 |---|---|
 | `/` | Cinematic hero over a parallax wall of real client dogs, who-we-are, spa menu, Greek yogurt shampoo, drag-to-compare before/afters, reviews, location |
 | `/grooming` | The full service list, consultation copy, shampoo detail, before/afters |
+| `/book` | Appointment-request form — assembles the details for the phone call that actually books it |
 | `/gallery` | Every client photo, with a keyboard-navigable lightbox |
 | `/about` | The salon and the two co-owners |
 | `/reviews` | All 14 published Google reviews |

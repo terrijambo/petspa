@@ -281,10 +281,46 @@ export const REVIEWS: Review[] = [
   },
 ];
 
+/* ------------------------------------------------------------- booking --- */
+
+/** The three things you can actually ask for. The salon is grooming-only —
+ *  no boarding, no daycare. */
+export const BOOKING_SERVICES = [
+  {
+    id: "full",
+    name: "Full groom",
+    blurb: "Bath, cut, nails, ears",
+    icon: "scissors",
+  },
+  {
+    id: "bath",
+    name: "Bath & brush",
+    blurb: "Wash, dry, brush-out",
+    icon: "bath",
+  },
+  {
+    id: "tidy",
+    name: "Nails & tidy",
+    blurb: "Quick visit",
+    icon: "sparkles",
+  },
+] as const;
+
+export const COAT_TYPES = [
+  "Short / smooth",
+  "Curly or wooly",
+  "Double coat",
+  "Long / silky",
+  "Overgrown or matted",
+] as const;
+
+export const TIME_WINDOWS = ["Morning", "Midday", "Afternoon"] as const;
+
 /* ----------------------------------------------------------- navigation --- */
 
 export const NAV = [
   { href: "/grooming", label: "Grooming" },
+  { href: "/book", label: "Book" },
   { href: "/gallery", label: "Gallery" },
   { href: "/about", label: "About" },
   { href: "/reviews", label: "Reviews" },
