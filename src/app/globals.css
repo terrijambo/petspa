@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette taken from the poodle mark on the client's own logo (#543352)
+     and warmed with the cream/parchment tones of the salon photography. */
+  --color-plum: #543352;
+  --color-plum-deep: #3d2440;
+  --color-plum-ink: #241528;
+  --color-plum-soft: #7c5a7a;
+  --color-plum-light: #a98ba7;
+  --color-plum-mist: #e7dde6;
+
+  --color-cream: #faf6f0;
+  --color-sand: #f2e9dd;
+  --color-parchment: #e8dbc8;
+
+  --color-ink: #241f24;
+  --color-ink-soft: #5d525d;
+
+  --color-gold: #b5814f;
+  --color-gold-deep: #8d6034;
+  --color-gold-mist: #f0e2d0;
+
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-dm-sans);
+
+  --shadow-soft: 0 12px 40px -14px rgb(36 21 40 / 0.24);
+  --shadow-lift: 0 26px 70px -24px rgb(36 21 40 / 0.42);
+
+  --animate-marquee: marquee 60s linear infinite;
+  --animate-drift: drift 24s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -2.2%, 0); }
+}
+
+/* ---------------------------------------------------------------- base --- */
+
+:root {
+  --page-pad: clamp(1.15rem, 4.5vw, 5rem);
+  --header-h: 4.75rem;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-plum-ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display), ui-serif, Georgia, serif;
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.012em;
+  /* Fraunces' optical-size axis: larger optical sizes thin the strokes and
+     open the counters, which is what we want for display-scale headings. */
+  font-variation-settings: "opsz" 108, "SOFT" 24, "WONK" 1;
+}
+
+::selection {
+  background: var(--color-plum);
+  color: var(--color-cream);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Paper grain — keeps the large flat plum fields from reading as flat screens. */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.038;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ------------------------------------------------------------ utilities --- */
+
+@utility pad-x {
+  padding-inline: var(--page-pad);
+}
+
+@utility section {
+  padding-block: clamp(4.5rem, 9vw, 8.5rem);
+  padding-inline: var(--page-pad);
+}
+
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+}
+
+@utility balance {
+  text-wrap: balance;
+}
+
+@utility pretty {
+  text-wrap: pretty;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+/* A hairline rule that sits before an eyebrow label. */
+.eyebrow-rule::before {
+  content: "";
+  width: 1.75rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.55;
+}
+
+/* ---------------------------------------------------------------- motion --- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(1.35rem);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal[data-shown="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .animate-marquee,
+  .animate-drift {
+    animation: none !important;
+  }
+}
