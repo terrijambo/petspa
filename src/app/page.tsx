@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MapPin, Phone } from "lucide-react";
 import { Hero } from "@/components/Hero";
@@ -25,8 +24,8 @@ export default function HomePage() {
 
       {/* ------------------------------------------------------- who we are */}
       <section className="section bg-cream">
-        <div className="mx-auto grid w-full max-w-6xl gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
-          <Reveal>
+        <div className="mx-auto grid w-full max-w-6xl gap-12 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-20">
+          <Reveal className="max-w-2xl">
             <p className="eyebrow eyebrow-rule text-plum-soft">Who we are</p>
             <h2 className="mt-6 font-display text-[clamp(2.1rem,4.4vw,3.6rem)] leading-[1.02] text-balance">
               Turn heads at neighbourhood play dates.
@@ -45,17 +44,8 @@ export default function HomePage() {
             </Link>
           </Reveal>
 
-          <Reveal delay={120} className="relative">
-            <div className="relative ml-auto aspect-3/4 w-full max-w-md overflow-hidden rounded-2xl shadow-lift">
-              <Image
-                src="/images/groomer-with-bichon.webp"
-                alt="A groomer finishing a white bichon on the table at Pet Spa & Grooming"
-                fill
-                sizes="(max-width: 1024px) 90vw, 420px"
-                className="object-cover"
-              />
-            </div>
-            <div className="absolute -bottom-6 left-0 max-w-[15rem] rounded-2xl bg-plum p-6 text-cream shadow-lift lg:-left-6">
+          <Reveal delay={120} className="lg:justify-self-end">
+            <div className="w-full max-w-[18rem] rounded-2xl bg-plum p-7 text-cream shadow-lift">
               <p className="font-display text-4xl leading-none">{BUSINESS.yearsCombined}+</p>
               <p className="mt-2 text-xs leading-snug text-cream/70">
                 years of combined grooming experience

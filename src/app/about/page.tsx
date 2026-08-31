@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Phone } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
@@ -12,6 +11,11 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
+  const memberNames = TEAM.map((member) => member.name);
+  const teamHeading = `${memberNames.slice(0, -1).join(", ")} & ${memberNames[memberNames.length - 1]}`;
+  const coOwners = TEAM.filter((member) => member.role.startsWith("Co-owner"));
+  const teamMembers = TEAM.filter((member) => !member.role.startsWith("Co-owner"));
+
   return (
     <>
       <PageHero
@@ -28,20 +32,7 @@ export default function AboutPage() {
 
       {/* ------------------------------------------------------------ story */}
       <section className="section bg-cream">
-        <div className="mx-auto grid w-full max-w-6xl gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
-          <Reveal delay={80}>
-            <div className="relative aspect-3/4 w-full max-w-md overflow-hidden rounded-2xl shadow-lift">
-              <Image
-                src="/images/groomer-with-bichon.webp"
-                alt="A groomer finishing a white bichon on the grooming table at Pet Spa & Grooming"
-                fill
-                sizes="(max-width: 1024px) 90vw, 440px"
-                className="object-cover"
-                priority
-              />
-            </div>
-          </Reveal>
-
+        <div className="mx-auto w-full max-w-3xl">
           <Reveal>
             <p className="eyebrow eyebrow-rule text-plum-soft">The salon</p>
             <h2 className="mt-6 font-display text-[clamp(1.9rem,3.8vw,3rem)] leading-[1.05] text-balance">
@@ -65,13 +56,13 @@ export default function AboutPage() {
         <div className="mx-auto w-full max-w-5xl">
           <Reveal>
             <p className="eyebrow eyebrow-rule text-plum-soft">The team</p>
-            <h2 className="mt-6 font-display text-[clamp(2rem,4.2vw,3.4rem)] leading-[1.02] text-balance">
-              {TEAM.map((m) => m.name).join(" & ")}
+            <h2 className="mt-6 max-w-4xl font-display text-[clamp(2rem,4.2vw,3.4rem)] leading-[1.02] text-balance">
+              {teamHeading}
             </h2>
           </Reveal>
 
           <div className="mt-14 grid gap-10 md:grid-cols-2">
-            {TEAM.map((member, i) => (
+            {coOwners.map((member, i) => (
               <Reveal key={member.name} delay={i * 120}>
                 <article className="flex h-full flex-col rounded-2xl bg-cream p-9 shadow-soft">
                   <h3 className="font-display text-[1.8rem] leading-none tracking-tight">
@@ -93,6 +84,28 @@ export default function AboutPage() {
                       unhurried.
                     </p>
                   )}
+                </article>
+              </Reveal>
+            ))}
+          </div>
+
+          <div className="mt-6 grid gap-5 sm:grid-cols-3">
+            {teamMembers.map((member, i) => (
+              <Reveal key={member.name} delay={i * 90} className="h-full">
+                <article className="flex h-full flex-col rounded-2xl bg-cream p-7 shadow-soft">
+                  <h3 className="font-display text-[1.65rem] leading-none tracking-tight">
+                    {member.name}
+                  </h3>
+                  <p className="mt-3 text-[0.68rem] font-bold tracking-[0.19em] uppercase text-gold-deep">
+                    {member.role}
+                  </p>
+                  {member.bio.length > 0 ? (
+                    <div className="mt-6 space-y-4 text-sm leading-relaxed text-ink-soft text-pretty">
+                      {member.bio.map((para) => (
+                        <p key={para.slice(0, 24)}>{para}</p>
+                      ))}
+                    </div>
+                  ) : null}
                 </article>
               </Reveal>
             ))}

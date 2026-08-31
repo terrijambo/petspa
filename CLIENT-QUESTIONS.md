@@ -33,11 +33,11 @@ Contradictory signals:
 **The new site is dog-only.** If you do still take cats, say so and it goes back
 in — but advertising it while turning cats away is costing you reviews.
 
-## 3. Who is on the team right now, and what should each bio say?
+## 3. What role and bio should each team member have?
 
-The About page headlines **"Jennifer & Melinda"** but only publishes Jennifer's
-biography. Melinda has no bio at all, so the new site gives her a short neutral
-line rather than an invented one.
+The confirmed team is **Jennifer, Melinda, Alberta, Myah and Ashley**. The old
+site only publishes Jennifer's biography, so the new site keeps every other
+profile deliberately brief rather than inventing personal details.
 
 Recent Google reviews consistently name three groomers:
 
@@ -45,11 +45,13 @@ Recent Google reviews consistently name three groomers:
 - **Alberta** — named in reviews from 2 months, 8 months and 2 years ago
 - **Jen / Jennifer** — named across many years
 
-**Alberta is not mentioned anywhere on the current site.** If she's on staff she
-should be. Please send:
+Alberta is identified as a groomer in recent reviews. Myah and Ashley have been
+added with the neutral title "Team Member" until their roles are confirmed.
+Please send:
 
 - A short bio for Melinda
-- Whether Alberta (or anyone else) should be added
+- A short bio for Alberta, Myah and Ashley
+- The correct roles for Myah and Ashley
 - Ideally a photo of each groomer
 
 ## 4. Sheila

@@ -11,10 +11,10 @@ import { Stars } from "./Stars";
  *  Every tile renders at or below its native size (the source photos top out
  *  around 640px) so the wall stays sharp rather than upscaled and soft. */
 const COLUMNS = [
-  [PHOTOS[0], PHOTOS[3], PHOTOS[8], PHOTOS[6]],
-  [PHOTOS[2], PHOTOS[1], PHOTOS[10], PHOTOS[9]],
-  [PHOTOS[7], PHOTOS[4], PHOTOS[5], PHOTOS[12]],
-  [PHOTOS[8], PHOTOS[6], PHOTOS[0], PHOTOS[3]],
+  [PHOTOS[0], PHOTOS[2], PHOTOS[7], PHOTOS[5]],
+  [PHOTOS[1], PHOTOS[0], PHOTOS[9], PHOTOS[8]],
+  [PHOTOS[6], PHOTOS[3], PHOTOS[4], PHOTOS[9]],
+  [PHOTOS[7], PHOTOS[5], PHOTOS[0], PHOTOS[2]],
 ];
 
 const SPEEDS = [-0.16, 0.1, -0.24, 0.06];

@@ -108,9 +108,9 @@ export const GREEK_YOGURT_COPY =
 export const CONSULTATION_COPY =
   "Although clients may not know exactly what to ask for in terms of dog grooming, they all have a mental image of the end result. Our talented and experienced stylists have the ability to bring out those expectations by asking questions and taking the time to genuinely listen to their customers' interests.";
 
-/** Verbatim from the old home page. */
+/** Adapted from the old home page; the team reference is kept count-neutral. */
 export const WHO_WE_ARE = [
-  "Give your dog the personalized attention he or she deserves with pet grooming from Pet Spa & Grooming in Colchester, Vermont. For a precise pet grooming experience by two talented stylists with decades of combined expertise in dog grooming — come to Pet Spa & Grooming.",
+  "Give your dog the personalized attention he or she deserves with pet grooming from Pet Spa & Grooming in Colchester, Vermont. For a precise pet grooming experience from a talented team with decades of combined expertise in dog grooming — come to Pet Spa & Grooming.",
   "Our quiet, clean, and intimate pet spa provides a calm and relaxing atmosphere for you and your pet. Your furry companion will feel right at home with us.",
 ];
 
@@ -139,6 +139,25 @@ export const TEAM = [
     // deliberately absent rather than invented — see CLIENT-QUESTIONS.md.
     bio: [],
   },
+  {
+    name: "Alberta",
+    role: "Groomer",
+    // Recent client reviews consistently identify Alberta as a groomer, but no
+    // published biography is available yet — see CLIENT-QUESTIONS.md.
+    bio: [],
+  },
+  {
+    name: "Myah",
+    role: "Team Member",
+    // Role and biography still need client confirmation.
+    bio: [],
+  },
+  {
+    name: "Ashley",
+    role: "Team Member",
+    // Role and biography still need client confirmation.
+    bio: [],
+  },
 ] as const;
 
 /* ------------------------------------------------------------- gallery --- */
@@ -151,7 +170,6 @@ export type Photo = {
 };
 
 export const PHOTOS: Photo[] = [
-  { src: "/images/doodle-cream-standing.webp", alt: "A cream doodle standing on the grooming table after a full groom", w: 640, h: 590 },
   { src: "/images/golden-retriever-table.webp", alt: "A golden retriever freshly groomed and blown out", w: 640, h: 523 },
   { src: "/images/toy-poodle-orange-bandana.webp", alt: "An apricot toy poodle in a handmade orange bandana", w: 325, h: 535 },
   { src: "/images/shih-tzu-brown-bandana.webp", alt: "A shih tzu in a polka-dot bandana with its tongue out", w: 640, h: 424 },
@@ -162,8 +180,8 @@ export const PHOTOS: Photo[] = [
   { src: "/images/poodle-apricot-front.webp", alt: "An apricot poodle with a rounded topknot, facing the camera", w: 480, h: 640 },
   { src: "/images/cocker-spaniel-black.webp", alt: "A black cocker spaniel in a classic cocker trim", w: 640, h: 521 },
   { src: "/images/yorkie-plaid-bandana.webp", alt: "A yorkshire terrier in a plaid handmade bandana", w: 310, h: 298 },
-  { src: "/images/bedlingtons-pair.webp", alt: "Two bedlington terriers groomed to breed profile", w: 310, h: 298 },
-  { src: "/images/groomer-with-bichon.webp", alt: "A groomer finishing a white bichon on the table at the salon", w: 480, h: 640 },
+  { src: "/images/golden-dog-pink-floral-bandana.webp", alt: "A freshly groomed golden-colored dog wearing a pink floral bandana", w: 2048, h: 1536 },
+  { src: "/images/honey-plaid-bandana.webp", alt: "Honey, a cream dog wearing a plaid bandana after her groom", w: 1538, h: 2048 },
 ];
 
 export const TRANSFORMATIONS = [

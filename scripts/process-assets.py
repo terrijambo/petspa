@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Turn the photos pulled from petspaandgrooming.com into web assets.
+"""Turn approved client photos into web assets.
 
-Source of truth is client-assets/original (scraped from the live Duda site,
-which serves nothing larger than ~640px). We do not upscale — every photo is
+Source of truth is client-assets/original. We do not upscale — every photo is
 kept at native resolution and simply re-encoded to WebP, so the grid tiles and
 portrait cards on the new site stay sharp instead of soft.
 
@@ -16,7 +15,9 @@ re-running if the client sends new photos.
 
 import os
 import shutil
-from PIL import Image
+from io import BytesIO
+
+from PIL import Image, ImageCms
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(HERE)
@@ -43,6 +44,8 @@ RENAME = {
     "633-1920w.jpg": "poodle-apricot-front",
     "639-1920w.png": "bedlingtons-pair",
     "641-1920w.png": "yorkie-plaid-bandana",
+    "facebook-1749311202692522.jpg": "golden-dog-pink-floral-bandana",
+    "facebook-1744345063189136.jpg": "honey-plaid-bandana",
 }
 
 # file -> (left_end, right_start) of the white gutter between the two panels
@@ -59,6 +62,20 @@ def save(im, name):
     path = os.path.join(OUT, name + ".webp")
     im.save(path, "WEBP", quality=QUALITY, method=6)
     print(f"  {name}.webp  {im.width}x{im.height}  {os.path.getsize(path) // 1024}KB")
+
+
+def open_rgb(path):
+    """Open an image in sRGB so embedded wide-gamut profiles stay accurate."""
+    im = Image.open(path)
+    icc_profile = im.info.get("icc_profile")
+    if not icc_profile:
+        return im.convert("RGB")
+
+    source_profile = ImageCms.ImageCmsProfile(BytesIO(icc_profile))
+    srgb_profile = ImageCms.createProfile("sRGB")
+    return ImageCms.profileToProfile(
+        im, source_profile, srgb_profile, outputMode="RGB"
+    )
 
 
 def trim_border(im):
@@ -82,7 +99,7 @@ def main():
         if not os.path.exists(p):
             print(f"  !! missing {src}")
             continue
-        im = Image.open(p).convert("RGB")
+        im = open_rgb(p)
         save(trim_border(im), name)
 
     for src, (name, left_end, right_start) in SPLIT.items():
@@ -90,7 +107,7 @@ def main():
         if not os.path.exists(p):
             print(f"  !! missing {src}")
             continue
-        im = Image.open(p).convert("RGB")
+        im = open_rgb(p)
         w, h = im.size
         save(trim_border(im.crop((0, 0, left_end, h))), f"{name}-before")
         save(trim_border(im.crop((right_start, 0, w, h))), f"{name}-after")
