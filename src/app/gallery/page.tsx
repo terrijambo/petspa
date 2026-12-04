@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import { Phone } from "lucide-react";
-import { PageHero } from "@/components/PageHero";
-import { GalleryGrid } from "@/components/GalleryGrid";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
-import { BUSINESS, PHOTOS } from "@/lib/site";
+import { PageHeader } from "@/components/PageHeader";
+import { GalleryGrid } from "@/components/GalleryGrid";
+import { BeforeAfter } from "@/components/BeforeAfter";
+import { PHOTOS, TRANSFORMATIONS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Gallery",
@@ -14,41 +16,45 @@ export const metadata: Metadata = {
 
 export default function GalleryPage() {
   return (
-    <>
-      <PageHero
-        eyebrow="Gallery"
-        title={
-          <>
-            Every one of them
-            <br />
-            <span className="italic text-plum-light">walked out like this.</span>
-          </>
-        }
-        lede="Photographed on the table at the salon, in Colchester, Vermont."
+    <div className="pt-16">
+      <PageHeader
+        eyebrow="Brag book"
+        title="Fresh cuts & happy faces"
+        lede="Photographed on the table at the salon in Colchester, Vermont. Tap any photo for a closer look."
       />
 
-      <section className="section bg-cream">
-        <div className="mx-auto w-full max-w-6xl">
-          <Reveal>
-            <GalleryGrid photos={PHOTOS} />
+      <section className="py-14">
+        <div className="mx-auto max-w-5xl px-6">
+          <GalleryGrid photos={PHOTOS} />
+        </div>
+      </section>
+
+      <section className="bg-sand/60 py-14">
+        <div className="mx-auto max-w-5xl px-6">
+          <Reveal className="mb-10 text-center">
+            <p className="font-hand text-2xl text-honey-deep">Before &amp; after</p>
+            <h2 className="font-display text-3xl font-semibold sm:text-4xl">
+              Drag to see the difference
+            </h2>
+          </Reveal>
+          <div className="mx-auto grid max-w-xl gap-8 sm:grid-cols-2">
+            {TRANSFORMATIONS.map((t, i) => (
+              <Reveal key={t.id} delay={i * 0.12}>
+                <BeforeAfter before={t.before} after={t.after} label={t.label} note={t.note} />
+              </Reveal>
+            ))}
+          </div>
+          <Reveal className="mt-12 text-center">
+            <p className="font-hand text-2xl text-plum-deep">Want yours on this wall?</p>
+            <Link
+              href="/book"
+              className="mt-4 inline-flex items-center gap-2 rounded-full bg-honey px-8 py-3.5 text-sm font-extrabold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-honey-deep"
+            >
+              Book a spa day <ArrowRight className="h-4 w-4" />
+            </Link>
           </Reveal>
         </div>
       </section>
-
-      <section className="pad-x bg-plum py-[clamp(3.5rem,7vw,6rem)] text-cream">
-        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-8">
-          <p className="max-w-lg font-display text-[clamp(1.6rem,3.4vw,2.6rem)] leading-tight text-balance">
-            Ready for your dog&rsquo;s turn?
-          </p>
-          <a
-            href={BUSINESS.phoneHref}
-            className="inline-flex items-center gap-3 rounded-full bg-cream px-7 py-4 text-sm font-bold tracking-wide text-plum-ink transition hover:bg-gold hover:text-cream"
-          >
-            <Phone size={16} strokeWidth={2.5} />
-            {BUSINESS.phone}
-          </a>
-        </div>
-      </section>
-    </>
+    </div>
   );
 }

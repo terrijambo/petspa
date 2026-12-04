@@ -1,15 +1,15 @@
 /**
  * Single source of truth for everything the site says.
  *
- * All copy here is either lifted verbatim from petspaandgrooming.com or is a
- * light rewrite of it. All reviews are real, published Google reviews.
- * Anything the client still needs to confirm is marked CONFIRM: and collected
- * in ../../../CLIENT-QUESTIONS.md.
+ * All copy here is either lifted from petspaandgrooming.com (the client's
+ * original Duda site) or is a light rewrite of it. All reviews are real,
+ * published Google reviews. Anything the client still needs to confirm is
+ * marked CONFIRM: and collected in ../../CLIENT-QUESTIONS.md.
  */
 
 export const BUSINESS = {
   name: "Pet Spa & Grooming",
-  tagline: "Dog Grooming at Its Finest",
+  tagline: "Dog grooming at its finest",
   phone: "(802) 655-2922",
   phoneHref: "tel:+18026552922",
   address: "142 Hegeman Ave",
@@ -19,21 +19,26 @@ export const BUSINESS = {
   addressFull: "142 Hegeman Ave, Colchester, VT 05446",
   neighborhood: "Fort Ethan Allen",
   hours: "By appointment only",
-  // CONFIRM: the old site listed a "Payment Options" heading with nothing under it.
   mapsUrl:
     "https://www.google.com/maps/search/?api=1&query=Pet+Spa+%26+Grooming+142+Hegeman+Ave+Colchester+VT+05446",
   mapsEmbed:
     "https://www.google.com/maps?q=142+Hegeman+Ave,+Colchester,+VT+05446&output=embed",
   reviewsUrl:
     "https://www.google.com/search?q=Pet+Spa+%26+Grooming+Colchester+VT+reviews",
+  facebookUrl: "https://www.facebook.com/Pet-Spa-Grooming-117987558242302",
+  /** From the Google Maps listing pin. */
+  geo: { lat: 44.5076031, lng: -73.1484285 },
   rating: 4.8,
   reviewCount: 50,
   /**
-   * CONFIRM: the current site claims "over 40 years" in three places and
+   * CONFIRM: the original site claims "over 40 years" in three places and
    * "over 50 years" in two others. We lead with the conservative number.
    */
   yearsCombined: 40,
 } as const;
+
+/** From the payment icons on the original contact page. */
+export const PAYMENT_METHODS = ["Visa", "MasterCard", "Discover", "Debit", "Cash", "Check"] as const;
 
 export const SERVICE_AREA = [
   "Burlington",
@@ -44,86 +49,145 @@ export const SERVICE_AREA = [
   "Winooski",
 ] as const;
 
-/** Verbatim from the old contact page. */
+/** Verbatim from the original contact page. */
 export const DIRECTIONS_BLURB =
   "Located in the Burlington area at Fort Ethan Allen, just off Route 15, between St. Michael's College and the Champlain Valley Fairgrounds — within a 15–20 minute drive from Burlington, South Burlington, Shelburne, Williston, Essex Junction, Westford, Colchester and Winooski.";
 
-/** Verbatim service list from the old "Dog Grooming" page. */
+/* ------------------------------------------------------------ services --- */
+
+/** Service list from the original "Dog Grooming" page. Photos are real salon
+ *  clients; they illustrate the menu rather than document each service. */
 export type Service = {
+  slug: string;
   name: string;
   blurb: string;
+  tag: string;
+  image: string;
+  imageAlt: string;
+  featured?: boolean;
 };
 
 export const SERVICES: Service[] = [
   {
+    slug: "salon-bath",
     name: "Salon Bath",
     blurb:
       "A warm, unhurried wash in a quiet room — the start of every full groom, and a service on its own.",
+    tag: "Every full groom",
+    image: "/images/golden-retriever-table.webp",
+    imageAlt: "A golden retriever freshly bathed and blown out on the grooming table",
+    featured: true,
   },
   {
+    slug: "blueberry-facial",
     name: "Tearless Blueberry Facial",
     blurb:
       "Whitens and brightens around the eyes and muzzle without a single sting. Tearless, always.",
+    tag: "Tearless",
+    image: "/images/poodle-apricot-front.webp",
+    imageAlt: "An apricot poodle with a clean, bright face and rounded topknot",
+    featured: true,
   },
   {
+    slug: "hydro-massage",
     name: "Hydro Massage",
     blurb:
       "Warm water worked down to the skin — it loosens the coat, lifts the dirt and puts most dogs to sleep.",
+    tag: "Relaxing",
+    image: "/images/cocker-spaniel-black.webp",
+    imageAlt: "A black cocker spaniel with a glossy coat after a classic cocker trim",
+    featured: true,
   },
   {
+    slug: "deep-conditioning",
     name: "Deep-Conditioning Treatment",
     blurb:
       "For coats that have gone dry, brittle or dull. Left in long enough to actually do something.",
+    tag: "Dry coats",
+    image: "/images/aussie-brown-white.webp",
+    imageAlt: "A red and white australian shepherd sitting on the grooming table",
   },
   {
+    slug: "premium-shampoo",
     name: "Premium Shampoo",
     blurb:
       "Including our Greek yogurt formula — chosen for the coat in front of us, not the one on the label.",
+    tag: "Greek yogurt",
+    image: "/images/honey-plaid-bandana.webp",
+    imageAlt: "Honey, a cream dog with a soft, fluffy coat in a plaid bandana",
   },
   {
+    slug: "anal-sacs",
     name: "Express Anal Sacs",
     blurb: "Part of a thorough groom. Handled quickly, cleanly and without fuss.",
+    tag: "Thorough groom",
+    image: "/images/schnauzer-red-bandana.webp",
+    imageAlt: "A schnauzer in a red bandana after a breed trim",
   },
   {
+    slug: "clean-ears",
     name: "Clean Ears",
     blurb: "Checked and cleaned every visit — the thing owners most often miss.",
+    tag: "Every visit",
+    image: "/images/yorkie-blue-bandana.webp",
+    imageAlt: "A yorkshire terrier in a blue polka-dot bandana",
   },
   {
+    slug: "pawdicure",
     name: "Pawdicure",
     blurb:
       "Nails trimmed, pads tidied, feet shaped. Patient hands for dogs who would rather not.",
+    tag: "Nails & feet",
+    image: "/images/shih-tzu-brown-bandana.webp",
+    imageAlt: "A shih tzu in a polka-dot bandana with its tongue out",
   },
   {
+    slug: "bandanas-bows",
     name: "Handmade Bandanas & Bows",
     blurb:
       "Custom and hand-made, cut to fit your dog. The part everyone photographs.",
+    tag: "Handmade",
+    image: "/images/toy-poodle-orange-bandana.webp",
+    imageAlt: "An apricot toy poodle in a handmade orange bandana",
+    featured: true,
   },
 ];
 
-/** Verbatim from the old "Dog Grooming" page. */
+/** Verbatim from the original "Dog Grooming" page. */
 export const GREEK_YOGURT_COPY =
   "Greek Yogurt Shampoo gently cleans, repairs and nourishes the skin and coat. Greek Yogurt feeds protein to hair follicles allowing water to penetrate deep into the strengthened root, restoring proper moisture. The result is the perfect balance of strength and moisture, exactly what the coat needs to be at its best.";
 
-/** Verbatim from the old "Dog Grooming" page. */
+/** Verbatim from the original "Dog Grooming" page. */
 export const CONSULTATION_COPY =
   "Although clients may not know exactly what to ask for in terms of dog grooming, they all have a mental image of the end result. Our talented and experienced stylists have the ability to bring out those expectations by asking questions and taking the time to genuinely listen to their customers' interests.";
 
-/** Adapted from the old home page; the team reference is kept count-neutral. */
+/** Lede from the original "Dog Grooming" page. */
+export const SERVICES_LEDE =
+  "Pamper your favorite pet with dog grooming from our salon in Colchester, Vermont. We offer specialized services that will have your pal looking better than ever.";
+
+/** Adapted from the original home page; the team reference is kept count-neutral. */
 export const WHO_WE_ARE = [
   "Give your dog the personalized attention he or she deserves with pet grooming from Pet Spa & Grooming in Colchester, Vermont. For a precise pet grooming experience from a talented team with decades of combined expertise in dog grooming — come to Pet Spa & Grooming.",
   "Our quiet, clean, and intimate pet spa provides a calm and relaxing atmosphere for you and your pet. Your furry companion will feel right at home with us.",
 ];
 
-/**
- * Verbatim from the old "About Us" page.
- * CONFIRM: the old site headlines "Jennifer & Melinda" but only publishes
- * Jennifer's biography. Recent Google reviews also consistently name Mindy
- * (Melinda) and Alberta as groomers — see CLIENT-QUESTIONS.md.
- */
+/* ---------------------------------------------------------------- team --- */
+
+/** From the original "About Us" page. */
 export const TEAM_INTRO =
   "Keep your dog looking sharp and spiffy with services from Pet Spa & Grooming. Our talented stylists have decades of combined expertise in dog grooming.";
 
-export const TEAM = [
+export type TeamMember = {
+  name: string;
+  role: string;
+  bio: string[];
+};
+
+/**
+ * CONFIRM: the original site only publishes Jennifer's biography. Everyone
+ * else is kept deliberately brief rather than inventing details.
+ */
+export const TEAM: TeamMember[] = [
   {
     name: "Jennifer",
     role: "Co-owner & Groomer",
@@ -135,30 +199,14 @@ export const TEAM = [
   {
     name: "Melinda",
     role: "Co-owner & Groomer",
-    // CONFIRM: no published bio for Melinda on the current site. Placeholder is
-    // deliberately absent rather than invented — see CLIENT-QUESTIONS.md.
+    // CONFIRM: no published bio for Melinda (clients know her as Mindy).
     bio: [],
   },
-  {
-    name: "Alberta",
-    role: "Groomer",
-    // Recent client reviews consistently identify Alberta as a groomer, but no
-    // published biography is available yet — see CLIENT-QUESTIONS.md.
-    bio: [],
-  },
-  {
-    name: "Myah",
-    role: "Team Member",
-    // Role and biography still need client confirmation.
-    bio: [],
-  },
-  {
-    name: "Ashley",
-    role: "Team Member",
-    // Role and biography still need client confirmation.
-    bio: [],
-  },
-] as const;
+  { name: "Alberta", role: "Groomer", bio: [] },
+  // CONFIRM: roles for Myah and Ashley.
+  { name: "Myah", role: "Team Member", bio: [] },
+  { name: "Ashley", role: "Team Member", bio: [] },
+];
 
 /* ------------------------------------------------------------- gallery --- */
 
@@ -204,8 +252,8 @@ export const TRANSFORMATIONS = [
 /* ------------------------------------------------------------- reviews --- */
 
 /**
- * Real Google reviews. `when` is kept as the relative label Google displays
- * rather than converted to a date, so nothing here is invented.
+ * Real Google reviews. `when` is kept as the relative label Google displayed
+ * when they were collected rather than converted to a date.
  */
 export type Review = {
   quote: string;
@@ -304,24 +352,9 @@ export const REVIEWS: Review[] = [
 /** The three things you can actually ask for. The salon is grooming-only —
  *  no boarding, no daycare. */
 export const BOOKING_SERVICES = [
-  {
-    id: "full",
-    name: "Full groom",
-    blurb: "Bath, cut, nails, ears",
-    icon: "scissors",
-  },
-  {
-    id: "bath",
-    name: "Bath & brush",
-    blurb: "Wash, dry, brush-out",
-    icon: "bath",
-  },
-  {
-    id: "tidy",
-    name: "Nails & tidy",
-    blurb: "Quick visit",
-    icon: "sparkles",
-  },
+  { id: "full", name: "Full groom", blurb: "Bath, cut, nails, ears", icon: "scissors" },
+  { id: "bath", name: "Bath & brush", blurb: "Wash, dry, brush-out", icon: "bath" },
+  { id: "tidy", name: "Nails & tidy", blurb: "Quick visit", icon: "sparkles" },
 ] as const;
 
 export const COAT_TYPES = [
@@ -337,10 +370,10 @@ export const TIME_WINDOWS = ["Morning", "Midday", "Afternoon"] as const;
 /* ----------------------------------------------------------- navigation --- */
 
 export const NAV = [
-  { href: "/grooming", label: "Grooming" },
-  { href: "/book", label: "Book" },
+  { href: "/", label: "Home" },
+  { href: "/services", label: "Services" },
   { href: "/gallery", label: "Gallery" },
   { href: "/about", label: "About" },
   { href: "/reviews", label: "Reviews" },
-  { href: "/contact", label: "Visit" },
+  { href: "/contact", label: "Contact" },
 ] as const;

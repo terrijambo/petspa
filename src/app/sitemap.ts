@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 const SITE_URL = "https://petspaandgrooming.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["", "/grooming", "/book", "/gallery", "/about", "/reviews", "/contact"];
+  const routes = ["", "/services", "/book", "/gallery", "/about", "/reviews", "/contact"];
   const lastModified = new Date();
 
   return routes.map((route) => ({

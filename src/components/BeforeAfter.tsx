@@ -24,14 +24,14 @@ export function BeforeAfter({
 
   return (
     <figure className="group">
-      <div className="relative overflow-hidden rounded-2xl bg-plum-mist shadow-soft">
+      <div className="relative overflow-hidden rounded-3xl bg-plum-mist shadow-soft transition group-hover:shadow-lift">
         <div className="relative" style={{ aspectRatio: `${before.w} / ${before.h}` }}>
           {/* after = the full-width base layer */}
           <Image
             src={after.src}
             alt={`${label} after grooming`}
             fill
-            sizes="(max-width: 768px) 90vw, 420px"
+            sizes="(max-width: 640px) 90vw, 320px"
             className="object-cover"
           />
 
@@ -44,7 +44,7 @@ export function BeforeAfter({
               src={before.src}
               alt={`${label} before grooming`}
               fill
-              sizes="(max-width: 768px) 90vw, 420px"
+              sizes="(max-width: 640px) 90vw, 320px"
               className="object-cover"
             />
           </div>
@@ -52,18 +52,18 @@ export function BeforeAfter({
           {/* seam + handle */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 w-0.5 bg-cream/90 shadow-[0_0_0_1px_rgb(36_21_40/0.15)]"
+            className="pointer-events-none absolute inset-y-0 w-0.5 bg-white/90"
             style={{ left: `${value}%`, transform: "translateX(-50%)" }}
           >
-            <span className="absolute top-1/2 left-1/2 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-cream text-plum shadow-lift">
-              <MoveHorizontal size={17} strokeWidth={2.2} />
+            <span className="absolute top-1/2 left-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-honey text-white shadow-lift">
+              <MoveHorizontal className="h-5 w-5" />
             </span>
           </div>
 
-          <span className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-plum-ink/70 px-3 py-1 text-[0.6rem] font-bold tracking-[0.16em] uppercase text-cream backdrop-blur-sm">
+          <span className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-plum-ink/70 px-3 py-1 text-[11px] font-extrabold tracking-wide text-white uppercase backdrop-blur-sm">
             Before
           </span>
-          <span className="pointer-events-none absolute right-3 bottom-3 rounded-full bg-plum-ink/70 px-3 py-1 text-[0.6rem] font-bold tracking-[0.16em] uppercase text-cream backdrop-blur-sm">
+          <span className="pointer-events-none absolute right-3 bottom-3 rounded-full bg-plum-ink/70 px-3 py-1 text-[11px] font-extrabold tracking-wide text-white uppercase backdrop-blur-sm">
             After
           </span>
 
@@ -83,9 +83,9 @@ export function BeforeAfter({
         </div>
       </div>
 
-      <figcaption className="mt-4 flex items-baseline justify-between gap-4">
-        <span className="font-display text-lg tracking-tight">{label}</span>
-        <span className="text-right text-xs leading-snug text-ink-soft text-pretty">{note}</span>
+      <figcaption className="mt-4 text-center">
+        <span className="block font-display text-lg font-semibold">{label}</span>
+        <span className="mt-1 block text-sm leading-snug text-ink-soft">{note}</span>
       </figcaption>
     </figure>
   );

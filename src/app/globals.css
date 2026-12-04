@@ -1,34 +1,32 @@
 @import "tailwindcss";
 
 @theme {
-  /* Palette taken from the poodle mark on the client's own logo (#543352)
-     and warmed with the cream/parchment tones of the salon photography. */
-  --color-plum: #543352;
-  --color-plum-deep: #3d2440;
-  --color-plum-ink: #241528;
-  --color-plum-soft: #7c5a7a;
-  --color-plum-light: #a98ba7;
-  --color-plum-mist: #e7dde6;
-
-  --color-cream: #faf6f0;
-  --color-sand: #f2e9dd;
-  --color-parchment: #e8dbc8;
-
-  --color-ink: #241f24;
+  /* Palette drawn from the client's poodle logo (#543352) — plum + warm cream,
+     with the honey accent carried over from the original template. */
+  --color-cream: #fbf7f0;
+  --color-sand: #f2ead9;
+  --color-parchment: #ede3d0;
+  --color-ink: #2a2129;
   --color-ink-soft: #5d525d;
-
-  --color-gold: #b5814f;
-  --color-gold-deep: #8d6034;
-  --color-gold-mist: #f0e2d0;
+  --color-plum: #8a6a88;
+  --color-plum-light: #c7b2c5;
+  --color-plum-mist: #ece3eb;
+  --color-plum-deep: #543352;
+  --color-plum-ink: #33203a;
+  --color-honey: #c89b6c;
+  --color-honey-deep: #a87e4e;
+  --color-blush: #e9d8c6;
 
   --font-display: var(--font-fraunces);
-  --font-sans: var(--font-dm-sans);
+  --font-sans: var(--font-nunito);
+  --font-hand: var(--font-caveat);
 
-  --shadow-soft: 0 12px 40px -14px rgb(36 21 40 / 0.24);
-  --shadow-lift: 0 26px 70px -24px rgb(36 21 40 / 0.42);
+  --shadow-soft: 0 10px 40px -12px rgb(51 32 58 / 0.18);
+  --shadow-lift: 0 18px 50px -16px rgb(51 32 58 / 0.3);
 
-  --animate-marquee: marquee 60s linear infinite;
-  --animate-drift: drift 24s ease-in-out infinite;
+  --animate-marquee: marquee 42s linear infinite;
+  --animate-float: float 5s ease-in-out infinite;
+  --animate-wag: wag 1.6s ease-in-out infinite;
 }
 
 @keyframes marquee {
@@ -36,22 +34,18 @@
   to { transform: translateX(-50%); }
 }
 
-@keyframes drift {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(0, -2.2%, 0); }
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
 }
 
-/* ---------------------------------------------------------------- base --- */
-
-:root {
-  --page-pad: clamp(1.15rem, 4.5vw, 5rem);
-  --header-h: 4.75rem;
+@keyframes wag {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(10deg); }
 }
 
 html {
   scroll-behavior: smooth;
-  background: var(--color-plum-ink);
-  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -62,108 +56,45 @@ body {
   overflow-x: hidden;
 }
 
-h1, h2, h3 {
-  font-family: var(--font-display), ui-serif, Georgia, serif;
-  font-weight: 500;
-  line-height: 1.02;
-  letter-spacing: -0.012em;
-  /* Fraunces' optical-size axis: larger optical sizes thin the strokes and
-     open the counters, which is what we want for display-scale headings. */
-  font-variation-settings: "opsz" 108, "SOFT" 24, "WONK" 1;
-}
-
 ::selection {
-  background: var(--color-plum);
-  color: var(--color-cream);
+  background: var(--color-honey);
+  color: white;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-gold);
+  outline: 3px solid color-mix(in srgb, var(--color-honey) 60%, transparent);
   outline-offset: 3px;
-  border-radius: 2px;
-}
-
-/* Paper grain — keeps the large flat plum fields from reading as flat screens. */
-.grain::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 70;
-  pointer-events: none;
-  opacity: 0.038;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* ------------------------------------------------------------ utilities --- */
-
-@utility pad-x {
-  padding-inline: var(--page-pad);
-}
-
-@utility section {
-  padding-block: clamp(4.5rem, 9vw, 8.5rem);
-  padding-inline: var(--page-pad);
-}
-
-@utility eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.7rem;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.19em;
-  text-transform: uppercase;
-}
-
-@utility balance {
-  text-wrap: balance;
-}
-
-@utility pretty {
-  text-wrap: pretty;
-}
-
-@utility no-scrollbar {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  &::-webkit-scrollbar { display: none; }
-}
-
-/* A hairline rule that sits before an eyebrow label. */
-.eyebrow-rule::before {
-  content: "";
-  width: 1.75rem;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.55;
-}
-
-/* ---------------------------------------------------------------- motion --- */
-
-.reveal {
-  opacity: 0;
-  transform: translateY(1.35rem);
-  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-
-.reveal[data-shown="true"] {
-  opacity: 1;
-  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .animate-marquee, .animate-float { animation: none; }
+}
 
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
+/* Soft paper grain over the whole site — keeps flat colors from feeling clinical */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
 
-  .animate-marquee,
-  .animate-drift {
-    animation: none !important;
-  }
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Hide scrollbar for the marquee strip */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Shared form styles */
+.field {
+  @apply w-full rounded-xl border border-plum-mist bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-ink/35 focus:border-plum focus:ring-2 focus:ring-plum/25;
+}
+
+.field-label {
+  @apply mb-1.5 block text-xs font-bold tracking-wide text-ink-soft uppercase;
 }

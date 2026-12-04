@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { ExternalLink, Phone } from "lucide-react";
-import { PageHero } from "@/components/PageHero";
+import { ExternalLink, Phone, Quote } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
-import { ReviewCard } from "@/components/ReviewCard";
+import { PageHeader } from "@/components/PageHeader";
 import { Stars } from "@/components/Stars";
 import { BUSINESS, REVIEWS } from "@/lib/site";
 
@@ -14,62 +13,64 @@ export const metadata: Metadata = {
 
 export default function ReviewsPage() {
   return (
-    <>
-      <PageHero
-        eyebrow="Reviews"
-        title={
-          <>
-            {BUSINESS.rating} stars,
-            <br />
-            <span className="italic text-plum-light">
-              {BUSINESS.reviewCount} reviews.
-            </span>
-          </>
-        }
+    <div className="pt-16">
+      <PageHeader
+        eyebrow="Kind words"
+        title={`${BUSINESS.rating} stars from ${BUSINESS.reviewCount} Google reviews`}
         lede="Every word below is a real, published Google review from a client of the salon."
       >
-        <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <Stars className="text-gold" size={18} />
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
+          <Stars className="text-honey" size={20} />
           <a
             href={BUSINESS.reviewsUrl}
             target="_blank"
             rel="noreferrer"
-            className="group inline-flex items-center gap-2 border-b border-cream/25 pb-1 text-sm font-bold tracking-wide transition-colors hover:border-gold hover:text-gold"
+            className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-sm font-extrabold text-plum-deep shadow-soft transition hover:text-honey-deep"
           >
-            See them on Google
-            <ExternalLink size={14} />
+            See them on Google <ExternalLink className="h-4 w-4" />
           </a>
         </div>
-      </PageHero>
+      </PageHeader>
 
-      <section className="section bg-cream">
-        <div className="mx-auto w-full max-w-6xl">
-          <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {REVIEWS.map((review, i) => (
-              <li key={`${review.author}-${i}`} className="h-full">
-                <Reveal delay={(i % 3) * 80} className="h-full">
-                  <ReviewCard review={review} />
-                </Reveal>
-              </li>
-            ))}
-          </ul>
+      <section className="py-14">
+        <div className="mx-auto max-w-6xl columns-1 gap-6 px-6 md:columns-2 lg:columns-3 [&>*]:mb-6">
+          {REVIEWS.map((review, i) => (
+            <Reveal key={review.author} delay={(i % 3) * 0.08} className="break-inside-avoid">
+              <figure className="rounded-3xl bg-white p-7 shadow-soft">
+                <div className="flex items-center justify-between">
+                  <Stars className="text-honey" size={15} />
+                  <Quote className="h-5 w-5 text-plum-light" />
+                </div>
+                <blockquote className="mt-4 leading-relaxed text-ink">
+                  “{review.quote}”{review.truncated ? " …" : ""}
+                </blockquote>
+                <figcaption className="mt-5 flex items-baseline justify-between gap-3 border-t border-plum-mist pt-4">
+                  <span className="font-display font-semibold">{review.author}</span>
+                  <span className="text-xs text-ink-soft">{review.when}</span>
+                </figcaption>
+              </figure>
+            </Reveal>
+          ))}
         </div>
       </section>
 
-      <section className="pad-x bg-plum py-[clamp(3.5rem,7vw,6rem)] text-cream">
-        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-8">
-          <p className="max-w-lg font-display text-[clamp(1.6rem,3.4vw,2.6rem)] leading-tight text-balance">
-            Join them. Call to book your dog in.
-          </p>
-          <a
-            href={BUSINESS.phoneHref}
-            className="inline-flex items-center gap-3 rounded-full bg-cream px-7 py-4 text-sm font-bold tracking-wide text-plum-ink transition hover:bg-gold hover:text-cream"
-          >
-            <Phone size={16} strokeWidth={2.5} />
-            {BUSINESS.phone}
-          </a>
+      <section className="pb-16">
+        <div className="mx-auto max-w-6xl px-6">
+          <Reveal>
+            <div className="rounded-[2rem] bg-plum-deep px-8 py-12 text-center text-white shadow-lift">
+              <h2 className="font-display text-3xl font-semibold sm:text-4xl">
+                Join them — call to book your dog in
+              </h2>
+              <a
+                href={BUSINESS.phoneHref}
+                className="mt-7 inline-flex items-center gap-2 rounded-full bg-honey px-9 py-4 text-base font-extrabold text-white shadow-lift transition hover:-translate-y-0.5 hover:bg-honey-deep"
+              >
+                <Phone className="h-5 w-5" /> Call {BUSINESS.phone}
+              </a>
+            </div>
+          </Reveal>
         </div>
       </section>
-    </>
+    </div>
   );
 }

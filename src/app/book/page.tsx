@@ -1,122 +1,91 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import { ChevronRight, Clock, MapPin, Sparkles } from "lucide-react";
-import { BookingForm } from "@/components/BookingForm";
+import { Clock, CreditCard, MapPin, Phone } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
-import { Stars } from "@/components/Stars";
-import { BUSINESS } from "@/lib/site";
+import { PageHeader } from "@/components/PageHeader";
+import { BookingForm } from "@/components/BookingForm";
+import { BUSINESS, PAYMENT_METHODS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Book an Appointment",
-  description: `Request a grooming appointment at Pet Spa & Grooming in Colchester, Vermont. By appointment only — call ${BUSINESS.phone}.`,
+  description: `Request a dog grooming appointment at Pet Spa & Grooming in Colchester, VT. By appointment only — call ${BUSINESS.phone}.`,
   alternates: { canonical: "/book" },
 };
 
 export default function BookPage() {
   return (
-    <section className="bg-cream pad-x pb-[clamp(4rem,8vw,7rem)] pt-[calc(var(--header-h)+clamp(2rem,4vw,3.5rem))]">
-      <div className="mx-auto w-full max-w-6xl">
-        <nav aria-label="Breadcrumb" className="mb-9">
-          <ol className="flex items-center gap-1.5 text-[0.78rem] text-ink-soft">
-            <li>
-              <Link href="/" className="transition-colors hover:text-plum">
-                Home
-              </Link>
-            </li>
-            <li aria-hidden="true">
-              <ChevronRight size={13} className="opacity-50" />
-            </li>
-            <li className="font-bold text-plum">Book</li>
-          </ol>
-        </nav>
+    <div className="pt-16">
+      <PageHeader
+        eyebrow="Let's get you scheduled"
+        title="Book a spa day"
+        lede="Tell us about your dog and we'll have everything ready for a quick call. We book by phone, so nothing is reserved until we speak with you."
+      />
 
-        <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-          {/* --------------------------------------------------------- left */}
-          <Reveal>
-            <span className="inline-flex items-center gap-2 rounded-full bg-plum-mist px-3.5 py-1.5 text-[0.62rem] font-bold tracking-[0.16em] uppercase text-plum">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-plum" />
-              Appointment request
-            </span>
-
-            <h1 className="mt-6 font-display text-[clamp(2.3rem,5.2vw,3.9rem)] leading-[0.98] tracking-[-0.012em] text-balance">
-              Tell us about
-              <br />
-              your <span className="italic text-plum">good dog.</span>
-            </h1>
-
-            <p className="mt-6 max-w-md text-[1rem] leading-relaxed text-ink-soft text-pretty">
-              Send over the details and we&rsquo;ll sort out the rest on the phone.
-              The salon is by appointment only, so every slot is confirmed with you
-              before it&rsquo;s final.
-            </p>
-
-            <div className="relative mt-9 aspect-4/3 w-full max-w-md overflow-hidden rounded-2xl shadow-lift">
-              <Image
-                src="/images/shih-tzu-brown-bandana.webp"
-                alt="A shih tzu in a handmade bandana on the grooming table at Pet Spa & Grooming"
-                fill
-                sizes="(max-width: 1024px) 90vw, 440px"
-                className="object-cover"
-                priority
-              />
-            </div>
-
-            <ul className="mt-6 grid max-w-md gap-3">
-              <InfoCard
-                icon={<Clock size={16} strokeWidth={2.2} />}
-                title={BUSINESS.hours}
-                body="Call to find a slot — they book up, especially before holidays."
-              />
-              <InfoCard
-                icon={<MapPin size={16} strokeWidth={2.2} />}
-                title={BUSINESS.addressFull}
-                body={`At ${BUSINESS.neighborhood}, just off Route 15.`}
-              />
-              <InfoCard
-                icon={<Sparkles size={16} strokeWidth={2.2} />}
-                title={`${BUSINESS.rating} stars · ${BUSINESS.reviewCount} Google reviews`}
-                body="Over 40 years of combined grooming experience."
-                trailing={<Stars className="text-gold" size={12} />}
-              />
-            </ul>
-          </Reveal>
-
-          {/* -------------------------------------------------------- right */}
-          <Reveal delay={100}>
+      <section className="py-14">
+        <div className="mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-5">
+          <Reveal className="lg:col-span-3">
             <BookingForm />
           </Reveal>
+          <Reveal delay={0.15} className="space-y-6 lg:col-span-2">
+            <div className="rounded-3xl bg-white p-7 shadow-soft">
+              <h2 className="font-display text-xl font-semibold">Good to know</h2>
+              <ul className="mt-4 space-y-4 text-sm leading-relaxed text-ink-soft">
+                <li className="flex gap-3">
+                  <Phone className="mt-0.5 h-5 w-5 shrink-0 text-honey-deep" />
+                  <span>
+                    <strong className="text-ink">Prefer to just call?</strong>{" "}
+                    <a href={BUSINESS.phoneHref} className="underline-offset-4 hover:underline">
+                      {BUSINESS.phone}
+                    </a>
+                  </span>
+                </li>
+                <li className="flex gap-3">
+                  <Clock className="mt-0.5 h-5 w-5 shrink-0 text-honey-deep" />
+                  <span>
+                    <strong className="text-ink">Hours:</strong> {BUSINESS.hours}
+                  </span>
+                </li>
+                <li className="flex gap-3">
+                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-honey-deep" />
+                  <span>
+                    <strong className="text-ink">Where:</strong>{" "}
+                    <a
+                      href={BUSINESS.mapsUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline-offset-4 hover:underline"
+                    >
+                      {BUSINESS.addressFull}
+                    </a>
+                  </span>
+                </li>
+                <li className="flex gap-3">
+                  <CreditCard className="mt-0.5 h-5 w-5 shrink-0 text-honey-deep" />
+                  <span>
+                    <strong className="text-ink">We accept:</strong> {PAYMENT_METHODS.join(", ")}
+                  </span>
+                </li>
+              </ul>
+            </div>
+            <div className="rounded-3xl bg-plum-deep p-7 text-white shadow-soft">
+              <p className="font-hand text-2xl text-honey">First visit? 🐾</p>
+              <p className="mt-2 text-sm leading-relaxed text-plum-mist">
+                Let us know if it&apos;s a first groom, a senior dog, or a pup who isn&apos;t sure
+                about the dryer — and bring the picture you have in your head. We&apos;ll talk it
+                through before anyone picks up the scissors.
+              </p>
+            </div>
+            <div className="overflow-hidden rounded-3xl shadow-soft">
+              <iframe
+                src={BUSINESS.mapsEmbed}
+                title={`Map to ${BUSINESS.name}`}
+                className="h-56 w-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+          </Reveal>
         </div>
-      </div>
-    </section>
-  );
-}
-
-function InfoCard({
-  icon,
-  title,
-  body,
-  trailing,
-}: {
-  icon: React.ReactNode;
-  title: string;
-  body: string;
-  trailing?: React.ReactNode;
-}) {
-  return (
-    <li className="flex gap-4 rounded-2xl bg-sand p-5">
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-cream text-plum">
-        {icon}
-      </span>
-      <span className="min-w-0">
-        <span className="flex flex-wrap items-center gap-2 text-[0.88rem] font-bold text-ink">
-          {title}
-          {trailing}
-        </span>
-        <span className="mt-1 block text-[0.8rem] leading-relaxed text-ink-soft text-pretty">
-          {body}
-        </span>
-      </span>
-    </li>
+      </section>
+    </div>
   );
 }

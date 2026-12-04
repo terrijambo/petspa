@@ -1,26 +1,16 @@
 import type { Metadata } from "next";
-import { DM_Sans, Fraunces } from "next/font/google";
-import "./globals.css";
-import { SiteHeader } from "@/components/SiteHeader";
-import { SiteFooter } from "@/components/SiteFooter";
+import { Fraunces, Nunito, Caveat } from "next/font/google";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
 import { MobileCallBar } from "@/components/MobileCallBar";
-import { BUSINESS, SERVICE_AREA } from "@/lib/site";
+import { BUSINESS, PAYMENT_METHODS, SERVICE_AREA } from "@/lib/site";
+import "./globals.css";
 
-/* Fraunces carries the brand voice: a variable "soft serif" with optical
-   sizing plus SOFT and WONK axes, so the display type reads warm and
-   hand-cut rather than stock-editorial. DM Sans keeps the body neutral. */
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  display: "swap",
-  axes: ["SOFT", "WONK", "opsz"],
-});
+const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces" });
 
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
+const nunito = Nunito({ subsets: ["latin"], variable: "--font-nunito" });
+
+const caveat = Caveat({ subsets: ["latin"], variable: "--font-caveat" });
 
 const SITE_URL = "https://petspaandgrooming.com";
 
@@ -43,6 +33,7 @@ export const metadata: Metadata = {
     url: SITE_URL,
     title: `${BUSINESS.name} — Dog Grooming in Colchester, VT`,
     description: `A quiet, clean and intimate dog grooming salon at ${BUSINESS.neighborhood}. Over ${BUSINESS.yearsCombined} years of combined experience.`,
+    images: [{ url: "/images/golden-dog-pink-floral-bandana.webp", width: 2048, height: 1536 }],
   },
   alternates: { canonical: "/" },
   icons: {
@@ -58,6 +49,7 @@ const jsonLd = {
   name: BUSINESS.name,
   url: SITE_URL,
   telephone: BUSINESS.phone,
+  image: `${SITE_URL}/images/golden-dog-pink-floral-bandana.webp`,
   address: {
     "@type": "PostalAddress",
     streetAddress: BUSINESS.address,
@@ -66,38 +58,36 @@ const jsonLd = {
     postalCode: BUSINESS.zip,
     addressCountry: "US",
   },
-  geo: { "@type": "GeoCoordinates", latitude: 44.4906, longitude: -73.1673 },
+  geo: { "@type": "GeoCoordinates", latitude: BUSINESS.geo.lat, longitude: BUSINESS.geo.lng },
   aggregateRating: {
     "@type": "AggregateRating",
     ratingValue: BUSINESS.rating,
     reviewCount: BUSINESS.reviewCount,
   },
+  paymentAccepted: PAYMENT_METHODS.join(", "),
   areaServed: SERVICE_AREA.map((name) => ({ "@type": "City", name })),
-  openingHoursSpecification: {
-    "@type": "OpeningHoursSpecification",
-    description: BUSINESS.hours,
-  },
+  sameAs: [BUSINESS.facebookUrl],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${dmSans.variable} h-full antialiased`}>
-      <body className="grain flex min-h-full flex-col pb-[3.6rem] md:pb-0">
+    <html lang="en" className={`${fraunces.variable} ${nunito.variable} ${caveat.variable}`}>
+      <body className="grain flex min-h-dvh flex-col pb-[3.4rem] antialiased md:pb-0">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-100 focus:rounded-full focus:bg-cream focus:px-5 focus:py-3 focus:font-bold focus:text-plum-ink"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-cream focus:px-5 focus:py-3 focus:font-bold focus:text-plum-ink"
         >
           Skip to content
         </a>
-        <SiteHeader />
+        <Navbar />
         <main id="main" className="grow">
           {children}
         </main>
-        <SiteFooter />
+        <Footer />
         <MobileCallBar />
       </body>
     </html>

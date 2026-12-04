@@ -1,52 +1,49 @@
 # Pet Spa & Grooming
 
-Rebuild of [petspaandgrooming.com](https://www.petspaandgrooming.com) — a dog
+Website for [Pet Spa & Grooming](https://www.petspaandgrooming.com), a dog
 grooming salon at Fort Ethan Allen in Colchester, Vermont.
 
-Next.js 16 (App Router, Turbopack) + Tailwind CSS 4. Every route is statically
-prerendered; there is no database and no backend. The only conversion on the
-site is a phone call.
+This build combines two earlier projects:
+
+- **Design, hero and components** come from the Tilly's Sit & Stay Spaw demo
+  (`02-Recent-Projects/petspagrooming`, deployed at petspagrooming.vercel.app).
+  That includes the looping video hero, the Fraunces/Nunito/Caveat type, the
+  card and section system, the photo marquee, the testimonial carousel and the
+  gallery lightbox. The palette is re-tinted from Tilly's slate blue to the
+  plum of this client's poodle logo. The honey accent is unchanged.
+- **Content** comes from the client build (`PetSpa&Grooming`, deployed at
+  pet-spa-grooming.vercel.app): copy, services, team, real Google reviews,
+  photos, the before/after sliders and the phone-first booking form. It's
+  supplemented with what the old site and Google listing add: payment methods,
+  the precise map pin and the Facebook page.
+
+Next.js 16 (App Router) + Tailwind CSS 4. Every route is statically
+prerendered. There is no database and no backend. The site's only conversion
+is a phone call.
+
+**Live:** https://petspagroomingfinal.vercel.app
 
 ## Pages
 
 | Route | What it is |
 |---|---|
-| `/` | Cinematic hero over a parallax wall of real client dogs, who-we-are, spa menu, Greek yogurt shampoo, drag-to-compare before/afters, reviews, location |
-| `/grooming` | The full service list, consultation copy, shampoo detail, before/afters |
-| `/book` | Appointment-request form — assembles the details for the phone call that actually books it |
-| `/gallery` | Every client photo, with a keyboard-navigable lightbox |
-| `/about` | The salon and the two co-owners |
+| `/` | Video hero, promise cards, featured services, consultation, before/afters, photo marquee, review carousel, call-to-book band |
+| `/services` | All 9 services, Greek yogurt shampoo, consultation |
+| `/gallery` | Photo grid with keyboard-navigable lightbox, before/afters |
+| `/about` | The salon, the team, values |
 | `/reviews` | All 14 published Google reviews |
-| `/contact` | Address, phone, hours, Google map, service area |
+| `/contact` | Address, phone, hours, payment options, directions, map, service area |
+| `/book` | Appointment request form that builds a summary for the booking call |
+
+`/dog-grooming`, `/about-us` and `/contact-us` (old Duda URLs) and `/grooming`
+(previous build) permanently redirect to their new pages (see
+`next.config.ts`).
 
 ## Content
 
-All copy is lifted from the client's existing site or is a light rewrite of it,
-and every review is a real published Google review. Nothing is invented.
-`src/lib/site.ts` is the single source of truth for business details, the
-service list, photos and reviews — edit that file, not the pages.
-
-Open questions for the client are collected in
-[CLIENT-QUESTIONS.md](CLIENT-QUESTIONS.md). Several of them are live
-contradictions on the current site and should be settled before launch.
-
-## Assets
-
-The old site is served by Duda and exposes nothing larger than ~640px, so the
-photography is used at native resolution rather than upscaled — the layout is
-built around portrait cards and grid tiles that never need more.
-
-```bash
-python3 scripts/process-assets.py   # client-assets/original -> public/images
-```
-
-That script re-encodes the scraped photos to WebP and splits the two
-side-by-side before/after composites into separate panels.
-
-The poodle logo only existed as an 85×100 PNG. It was re-traced to vector with
-`client-assets/trace-logo.py` (marching squares → Ramer–Douglas–Peucker →
-Catmull-Rom béziers) and is painted through a CSS mask so it can take
-`currentColor` on both the cream and plum backgrounds.
+`src/lib/site.ts` is the single source of truth for business details,
+services, team, photos and reviews. Edit that file, not the pages. Open
+questions for the client are in [CLIENT-QUESTIONS.md](CLIENT-QUESTIONS.md).
 
 ## Local development
 
@@ -63,5 +60,5 @@ npm run build && npm run lint
 
 ## Deployment
 
-Vercel, zero config — the Next.js app is at the repository root. No environment
-variables are required.
+Vercel with zero config. The Next.js app is at the repository root, and no
+environment variables are needed.

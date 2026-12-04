@@ -1,112 +1,120 @@
 import type { Metadata } from "next";
-import { Clock, MapPin, Phone } from "lucide-react";
-import { PageHero } from "@/components/PageHero";
+import Link from "next/link";
+import { ArrowRight, Clock, CreditCard, MapPin, Navigation, Phone } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
-import { BUSINESS, DIRECTIONS_BLURB, SERVICE_AREA } from "@/lib/site";
+import { PageHeader } from "@/components/PageHeader";
+import { PawPrint } from "@/components/PawPrint";
+import { BUSINESS, DIRECTIONS_BLURB, PAYMENT_METHODS, SERVICE_AREA } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Visit Us",
+  title: "Contact & Directions",
   description: `Pet Spa & Grooming, ${BUSINESS.addressFull}. By appointment only — call ${BUSINESS.phone} to book.`,
   alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
   return (
-    <>
-      <PageHero
-        eyebrow="Visit us"
-        title={
-          <>
-            Book by phone.
-            <br />
-            <span className="italic text-plum-light">We&rsquo;d love to meet them.</span>
-          </>
-        }
+    <div className="pt-16">
+      <PageHeader
+        eyebrow="Come say hi"
+        title="Book by phone — we'd love to meet them"
         lede="To schedule an appointment, contact us by phone. We look forward to working with you!"
       >
         <a
           href={BUSINESS.phoneHref}
-          className="mt-9 inline-flex items-center gap-3 rounded-full bg-cream px-7 py-4 text-sm font-bold tracking-wide text-plum-ink transition hover:bg-gold hover:text-cream"
+          className="mt-7 inline-flex items-center gap-2 rounded-full bg-honey px-8 py-4 text-base font-extrabold text-white shadow-lift transition hover:-translate-y-0.5 hover:bg-honey-deep"
         >
-          <Phone size={16} strokeWidth={2.5} />
-          Call {BUSINESS.phone}
+          <Phone className="h-5 w-5" /> Call {BUSINESS.phone}
         </a>
-      </PageHero>
+      </PageHeader>
 
-      <section className="section bg-cream">
-        <div className="mx-auto grid w-full max-w-6xl gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
-          <Reveal>
-            <dl className="space-y-9">
-              <div>
-                <dt className="eyebrow eyebrow-rule text-plum-soft">Our address</dt>
-                <dd className="mt-4 flex gap-3 text-[1.05rem] leading-relaxed">
-                  <MapPin size={19} className="mt-1 shrink-0 text-plum" />
+      <section className="py-14">
+        <div className="mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-5">
+          <Reveal className="lg:col-span-2">
+            <h2 className="font-display text-3xl font-semibold">Find the spa</h2>
+            <ul className="mt-6 space-y-5 text-ink-soft">
+              <li className="flex items-start gap-3">
+                <MapPin className="mt-1 h-5 w-5 shrink-0 text-honey-deep" />
+                <span>
+                  <strong className="block text-ink">{BUSINESS.address}</strong>
+                  {BUSINESS.city}, {BUSINESS.state} {BUSINESS.zip} · {BUSINESS.neighborhood}
+                  <br />
                   <a
                     href={BUSINESS.mapsUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="transition-colors hover:text-plum"
+                    className="text-sm font-bold text-plum-deep underline-offset-4 hover:underline"
                   >
-                    {BUSINESS.address}
-                    <br />
-                    {BUSINESS.city}, {BUSINESS.state} {BUSINESS.zip}
+                    Open in Google Maps
                   </a>
-                </dd>
-              </div>
+                </span>
+              </li>
+              <li className="flex items-start gap-3">
+                <Phone className="mt-1 h-5 w-5 shrink-0 text-honey-deep" />
+                <a href={BUSINESS.phoneHref} className="font-bold text-ink hover:text-plum-deep">
+                  {BUSINESS.phone}
+                </a>
+              </li>
+              <li className="flex items-start gap-3">
+                <Clock className="mt-1 h-5 w-5 shrink-0 text-honey-deep" />
+                <span>{BUSINESS.hours}</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <CreditCard className="mt-1 h-5 w-5 shrink-0 text-honey-deep" />
+                <span>
+                  <strong className="block text-ink">Payment options</strong>
+                  <span className="mt-2 flex flex-wrap gap-1.5">
+                    {PAYMENT_METHODS.map((m) => (
+                      <span
+                        key={m}
+                        className="rounded-full bg-plum-mist px-3 py-1 text-xs font-extrabold text-plum-deep"
+                      >
+                        {m}
+                      </span>
+                    ))}
+                  </span>
+                </span>
+              </li>
+            </ul>
 
-              <div>
-                <dt className="eyebrow eyebrow-rule text-plum-soft">Phone</dt>
-                <dd className="mt-4 flex gap-3 text-[1.05rem]">
-                  <Phone size={19} className="mt-0.5 shrink-0 text-plum" />
-                  <a href={BUSINESS.phoneHref} className="transition-colors hover:text-plum">
-                    {BUSINESS.phone}
-                  </a>
-                </dd>
-              </div>
-
-              <div>
-                <dt className="eyebrow eyebrow-rule text-plum-soft">Hours</dt>
-                <dd className="mt-4 flex gap-3 text-[1.05rem]">
-                  <Clock size={19} className="mt-0.5 shrink-0 text-plum" />
-                  {BUSINESS.hours}
-                </dd>
-              </div>
-            </dl>
-
-            <div className="mt-12 rounded-2xl bg-sand p-7">
-              <h2 className="font-display text-xl tracking-tight">Finding us</h2>
-              <p className="mt-4 text-sm leading-relaxed text-ink-soft text-pretty">
-                {DIRECTIONS_BLURB}
+            <div className="mt-8 rounded-3xl bg-sand/70 p-6">
+              <p className="flex items-center gap-2 font-display text-lg font-semibold">
+                <Navigation className="h-4 w-4 text-honey-deep" /> Finding us
               </p>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{DIRECTIONS_BLURB}</p>
             </div>
-          </Reveal>
 
-          <Reveal delay={120}>
-            <div className="h-full min-h-[26rem] overflow-hidden rounded-2xl shadow-soft">
+            <Link
+              href="/book"
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-plum-deep px-7 py-3.5 text-sm font-extrabold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-plum-ink"
+            >
+              Request an appointment <ArrowRight className="h-4 w-4" />
+            </Link>
+          </Reveal>
+          <Reveal delay={0.15} className="lg:col-span-3">
+            <div className="h-full overflow-hidden rounded-3xl shadow-soft">
               <iframe
                 src={BUSINESS.mapsEmbed}
                 title={`Map to ${BUSINESS.name}`}
+                className="h-80 w-full border-0 sm:h-96 lg:h-full lg:min-h-[32rem]"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="h-full min-h-[26rem] w-full border-0"
               />
             </div>
           </Reveal>
         </div>
       </section>
 
-      <section className="section bg-plum-ink text-cream">
-        <div className="mx-auto w-full max-w-4xl text-center">
-          <Reveal>
-            <p className="eyebrow eyebrow-rule justify-center text-cream/50">Service area</p>
-            <p className="mt-8 font-display text-[clamp(1.5rem,3.4vw,2.5rem)] leading-[1.2] text-balance">
-              Proudly serving Chittenden County, including{" "}
-              {SERVICE_AREA.slice(0, -1).join(", ")} and {SERVICE_AREA.at(-1)}.
-            </p>
-          </Reveal>
-        </div>
+      <section className="relative overflow-hidden bg-plum-ink py-16 text-white">
+        <PawPrint className="absolute -top-8 -left-8 h-44 w-44 rotate-12 text-white/5" />
+        <Reveal className="mx-auto max-w-4xl px-6 text-center">
+          <p className="font-hand text-2xl text-honey">Service area</p>
+          <p className="text-balance mt-3 font-display text-2xl leading-snug font-semibold sm:text-3xl">
+            Proudly serving Chittenden County, including {SERVICE_AREA.slice(0, -1).join(", ")}{" "}
+            &amp; {SERVICE_AREA.at(-1)}.
+          </p>
+        </Reveal>
       </section>
-
-    </>
+    </div>
   );
 }

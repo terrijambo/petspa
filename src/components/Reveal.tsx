@@ -1,47 +1,36 @@
 "use client";
 
-import { useEffect, useRef, type ElementType, type ReactNode } from "react";
+import { motion, type Variants } from "motion/react";
 
-/** Fades content up the first time it enters the viewport. No-ops under
- *  prefers-reduced-motion (handled in globals.css). */
+const variants: Variants = {
+  hidden: { opacity: 0, y: 24 },
+  show: (delay: number = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.7, delay, ease: [0.21, 0.6, 0.35, 1] },
+  }),
+};
+
+/** Fade-up on scroll into view. Wrap any block; stagger with `delay`. */
 export function Reveal({
   children,
-  as: Tag = "div",
   delay = 0,
   className = "",
 }: {
-  children: ReactNode;
-  as?: ElementType;
+  children: React.ReactNode;
   delay?: number;
   className?: string;
 }) {
-  const ref = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.dataset.shown = "true";
-          io.disconnect();
-        }
-      },
-      { rootMargin: "0px 0px -12% 0px", threshold: 0.08 },
-    );
-
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
   return (
-    <Tag
-      ref={ref}
-      className={`reveal ${className}`}
-      style={{ "--reveal-delay": `${delay}ms` } as React.CSSProperties}
+    <motion.div
+      className={className}
+      variants={variants}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, margin: "-60px" }}
+      custom={delay}
     >
       {children}
-    </Tag>
+    </motion.div>
   );
 }
