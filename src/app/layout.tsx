@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     url: SITE_URL,
     title: `${BUSINESS.name} — Dog Grooming in Colchester, VT`,
     description: `A quiet, clean and intimate dog grooming salon at ${BUSINESS.neighborhood}. Over ${BUSINESS.yearsCombined} years of combined experience.`,
-    images: [{ url: "/images/golden-dog-pink-floral-bandana.webp", width: 2048, height: 1536 }],
+    images: [{ url: "/gallery/chocolate-plaid.webp", width: 1600, height: 1400 }],
   },
   alternates: { canonical: "/" },
   icons: {
@@ -49,7 +49,7 @@ const jsonLd = {
   name: BUSINESS.name,
   url: SITE_URL,
   telephone: BUSINESS.phone,
-  image: `${SITE_URL}/images/golden-dog-pink-floral-bandana.webp`,
+  image: `${SITE_URL}/gallery/chocolate-plaid.webp`,
   address: {
     "@type": "PostalAddress",
     streetAddress: BUSINESS.address,

@@ -74,8 +74,8 @@ export const SERVICES: Service[] = [
     blurb:
       "A warm, unhurried wash in a quiet room — the start of every full groom, and a service on its own.",
     tag: "Every full groom",
-    image: "/images/golden-retriever-table.webp",
-    imageAlt: "A golden retriever freshly bathed and blown out on the grooming table",
+    image: "/gallery/dog-plaid.webp",
+    imageAlt: "A small cream dog facing the camera in a plaid bandana",
     featured: true,
   },
   {
@@ -84,8 +84,8 @@ export const SERVICES: Service[] = [
     blurb:
       "Whitens and brightens around the eyes and muzzle without a single sting. Tearless, always.",
     tag: "Tearless",
-    image: "/images/poodle-apricot-front.webp",
-    imageAlt: "An apricot poodle with a clean, bright face and rounded topknot",
+    image: "/gallery/cream-trim.webp",
+    imageAlt: "A cream dog with long ears and a freshly trimmed coat",
     featured: true,
   },
   {
@@ -94,8 +94,8 @@ export const SERVICES: Service[] = [
     blurb:
       "Warm water worked down to the skin — it loosens the coat, lifts the dirt and puts most dogs to sleep.",
     tag: "Relaxing",
-    image: "/images/cocker-spaniel-black.webp",
-    imageAlt: "A black cocker spaniel with a glossy coat after a classic cocker trim",
+    image: "/gallery/golden-side.webp",
+    imageAlt: "A golden dog standing in profile after a trim",
     featured: true,
   },
   {
@@ -104,8 +104,8 @@ export const SERVICES: Service[] = [
     blurb:
       "For coats that have gone dry, brittle or dull. Left in long enough to actually do something.",
     tag: "Dry coats",
-    image: "/images/aussie-brown-white.webp",
-    imageAlt: "A red and white australian shepherd sitting on the grooming table",
+    image: "/gallery/blue-eyed-dog.webp",
+    imageAlt: "A blue-eyed dog with a mottled coat and an orange bandana",
   },
   {
     slug: "premium-shampoo",
@@ -113,24 +113,24 @@ export const SERVICES: Service[] = [
     blurb:
       "Including our Greek yogurt formula — chosen for the coat in front of us, not the one on the label.",
     tag: "Greek yogurt",
-    image: "/images/honey-plaid-bandana.webp",
-    imageAlt: "Honey, a cream dog with a soft, fluffy coat in a plaid bandana",
+    image: "/gallery/chocolate-plaid.webp",
+    imageAlt: "A chocolate dog in profile wearing a green plaid bandana",
   },
   {
     slug: "anal-sacs",
     name: "Express Anal Sacs",
     blurb: "Part of a thorough groom. Handled quickly, cleanly and without fuss.",
     tag: "Thorough groom",
-    image: "/images/schnauzer-red-bandana.webp",
-    imageAlt: "A schnauzer in a red bandana after a breed trim",
+    image: "/gallery/black-white-trim.webp",
+    imageAlt: "A black dog with a white chest wearing a pink bandana",
   },
   {
     slug: "clean-ears",
     name: "Clean Ears",
     blurb: "Checked and cleaned every visit — the thing owners most often miss.",
     tag: "Every visit",
-    image: "/images/yorkie-blue-bandana.webp",
-    imageAlt: "A yorkshire terrier in a blue polka-dot bandana",
+    image: "/gallery/yorkie-bow.webp",
+    imageAlt: "A small terrier with a pink bow on the grooming table",
   },
   {
     slug: "pawdicure",
@@ -138,8 +138,8 @@ export const SERVICES: Service[] = [
     blurb:
       "Nails trimmed, pads tidied, feet shaped. Patient hands for dogs who would rather not.",
     tag: "Nails & feet",
-    image: "/images/shih-tzu-brown-bandana.webp",
-    imageAlt: "A shih tzu in a polka-dot bandana with its tongue out",
+    image: "/gallery/paw-trim.webp",
+    imageAlt: "A groomer holding a black dog’s paw during a nail trim",
   },
   {
     slug: "bandanas-bows",
@@ -147,8 +147,8 @@ export const SERVICES: Service[] = [
     blurb:
       "Custom and hand-made, cut to fit your dog. The part everyone photographs.",
     tag: "Handmade",
-    image: "/images/toy-poodle-orange-bandana.webp",
-    imageAlt: "An apricot toy poodle in a handmade orange bandana",
+    image: "/gallery/gingham-spaniel.webp",
+    imageAlt: "A golden spaniel wearing a mint gingham bandana",
     featured: true,
   },
 ];
@@ -218,36 +218,27 @@ export type Photo = {
 };
 
 export const PHOTOS: Photo[] = [
-  { src: "/images/golden-retriever-table.webp", alt: "A golden retriever freshly groomed and blown out", w: 640, h: 523 },
-  { src: "/images/toy-poodle-orange-bandana.webp", alt: "An apricot toy poodle in a handmade orange bandana", w: 325, h: 535 },
-  { src: "/images/shih-tzu-brown-bandana.webp", alt: "A shih tzu in a polka-dot bandana with its tongue out", w: 640, h: 424 },
-  { src: "/images/yorkie-blue-bandana.webp", alt: "A yorkshire terrier in a blue polka-dot bandana", w: 640, h: 424 },
-  { src: "/images/poodle-black-bows.webp", alt: "A black standard poodle with bows in its topknot", w: 520, h: 390 },
-  { src: "/images/schnauzer-red-bandana.webp", alt: "A schnauzer in a red bandana after a breed trim", w: 640, h: 424 },
-  { src: "/images/aussie-brown-white.webp", alt: "A red and white australian shepherd sitting on the grooming table", w: 480, h: 640 },
-  { src: "/images/poodle-apricot-front.webp", alt: "An apricot poodle with a rounded topknot, facing the camera", w: 480, h: 640 },
-  { src: "/images/cocker-spaniel-black.webp", alt: "A black cocker spaniel in a classic cocker trim", w: 640, h: 521 },
-  { src: "/images/yorkie-plaid-bandana.webp", alt: "A yorkshire terrier in a plaid handmade bandana", w: 310, h: 298 },
-  { src: "/images/golden-dog-pink-floral-bandana.webp", alt: "A freshly groomed golden-colored dog wearing a pink floral bandana", w: 2048, h: 1536 },
-  { src: "/images/honey-plaid-bandana.webp", alt: "Honey, a cream dog wearing a plaid bandana after her groom", w: 1538, h: 2048 },
+  { src: "/gallery/gingham-spaniel.webp", alt: "A golden spaniel wearing a mint gingham bandana", w: 715, h: 748 },
+  { src: "/gallery/poodle-pink-bows.webp", alt: "A brown poodle with bright pink bows beside its topknot", w: 786, h: 1600 },
+  { src: "/gallery/blue-eyed-dog.webp", alt: "A blue-eyed dog with a mottled coat and an orange bandana", w: 1179, h: 1319 },
+  { src: "/gallery/salon-portrait.webp", alt: "A groomer beside a cream dog wearing a bandana", w: 1200, h: 1600 },
+  { src: "/gallery/plaid-doodle.webp", alt: "A cream dog standing in a pastel plaid bandana", w: 1179, h: 879 },
+  { src: "/gallery/brush-helper.webp", alt: "A small black and tan dog carrying a green grooming brush", w: 1179, h: 1241 },
+  { src: "/gallery/paw-trim.webp", alt: "A groomer holding a black dog’s paw during a nail trim", w: 1068, h: 1089 },
+  { src: "/gallery/dark-dogs.webp", alt: "Two dark-coated dogs standing together on a grooming table", w: 1200, h: 1600 },
+  { src: "/gallery/yorkie-bow.webp", alt: "A small terrier with a pink bow on the grooming table", w: 1200, h: 1600 },
+  { src: "/gallery/golden-side.webp", alt: "A golden dog standing in profile after a trim", w: 1600, h: 1200 },
+  { src: "/gallery/dog-plaid.webp", alt: "A small cream dog facing the camera in a plaid bandana", w: 1200, h: 1600 },
+  { src: "/gallery/little-dog-cuddles.webp", alt: "A small dog being held by the salon window", w: 1200, h: 1600 },
+  { src: "/gallery/apricot-portrait.webp", alt: "An apricot dog sitting on the grooming table", w: 1200, h: 1600 },
+  { src: "/gallery/pastel-plaid.webp", alt: "A golden dog on a green lead wearing a pastel plaid bandana", w: 917, h: 1600 },
+  { src: "/gallery/cream-trim.webp", alt: "A cream dog with long ears and a freshly trimmed coat", w: 1179, h: 1156 },
+  { src: "/gallery/black-white-trim.webp", alt: "A black dog with a white chest wearing a pink bandana", w: 1179, h: 1291 },
+  { src: "/gallery/wicker-chair.webp", alt: "A cream dog sitting on a wicker chair by the window", w: 1179, h: 1430 },
+  { src: "/gallery/tartan-yorkie.webp", alt: "A Yorkie standing in a red tartan bandana", w: 1179, h: 1079 },
+  { src: "/gallery/chocolate-plaid.webp", alt: "A chocolate dog in profile wearing a green plaid bandana", w: 1600, h: 1400 },
+  { src: "/gallery/powder-blue.webp", alt: "A cream dog sitting on the table in a powder-blue bandana", w: 1200, h: 1600 },
 ];
-
-export const TRANSFORMATIONS = [
-  {
-    id: "poodle",
-    label: "Apricot poodle",
-    before: { src: "/images/transform-poodle-before.webp", w: 299, h: 609 },
-    after: { src: "/images/transform-poodle-after.webp", w: 297, h: 609 },
-    note: "Grown-out curls taken back to a clean, rounded trim.",
-  },
-  {
-    id: "terrier",
-    label: "White terrier mix",
-    before: { src: "/images/transform-terrier-before.webp", w: 299, h: 612 },
-    after: { src: "/images/transform-terrier-after.webp", w: 300, h: 612 },
-    note: "Shaggy and overgrown, back to a tidy face and a handmade bandana.",
-  },
-] as const;
 
 /* ------------------------------------------------------------- reviews --- */
 

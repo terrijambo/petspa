@@ -5,7 +5,6 @@ import { HeroVideo } from "@/components/HeroVideo";
 import { Reveal } from "@/components/Reveal";
 import { PhotoMarquee } from "@/components/PhotoMarquee";
 import { TestimonialCarousel } from "@/components/TestimonialCarousel";
-import { BeforeAfter } from "@/components/BeforeAfter";
 import { PawPrint } from "@/components/PawPrint";
 import {
   BUSINESS,
@@ -14,7 +13,6 @@ import {
   PHOTOS,
   REVIEWS,
   SERVICES,
-  TRANSFORMATIONS,
 } from "@/lib/site";
 
 export default function HomePage() {
@@ -25,7 +23,7 @@ export default function HomePage() {
       {/* ── Hero ─────────────────────────────────────────────── */}
       <section className="relative -mb-px flex min-h-[100svh] items-center justify-center overflow-hidden">
         <HeroVideo />
-        <div className="relative z-10 mx-auto max-w-3xl px-6 pt-16 text-center text-white">
+        <div className="relative z-10 mx-auto max-w-3xl px-6 pt-16 text-center text-white [text-shadow:0_1px_4px_rgb(0_0_0/0.95)]">
           <Reveal>
             <p className="font-hand text-2xl text-honey [text-shadow:0_1px_14px_rgb(0_0_0/0.45)] sm:text-3xl">
               {BUSINESS.neighborhood} · Colchester, VT
@@ -179,10 +177,10 @@ export default function HomePage() {
             <div className="relative mx-auto max-w-md">
               <div className="overflow-hidden rounded-3xl shadow-lift">
                 <Image
-                  src="/images/golden-dog-pink-floral-bandana.webp"
-                  alt="A freshly groomed golden-colored dog wearing a pink floral bandana"
-                  width={2048}
-                  height={1536}
+                  src="/gallery/gingham-spaniel.webp"
+                  alt="A golden spaniel wearing a mint gingham bandana"
+                  width={715}
+                  height={748}
                   sizes="(max-width: 1024px) 90vw, 448px"
                   className="w-full object-cover"
                 />
@@ -209,29 +207,6 @@ export default function HomePage() {
               Meet the groomers <ArrowRight className="h-4 w-4" />
             </Link>
           </Reveal>
-        </div>
-      </section>
-
-      {/* ── Before & after ───────────────────────────────────── */}
-      <section className="bg-sand/60 py-16">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-[0.9fr_1.1fr]">
-          <Reveal>
-            <p className="font-hand text-2xl text-honey-deep">Before &amp; after</p>
-            <h2 className="text-balance font-display text-3xl font-semibold sm:text-4xl">
-              Drag to see the difference
-            </h2>
-            <p className="mt-4 max-w-md leading-relaxed text-ink-soft">
-              Real dogs, real appointments — photographed on the table at the salon. Grab the
-              handle and pull.
-            </p>
-          </Reveal>
-          <div className="mx-auto grid w-full max-w-xl gap-8 sm:grid-cols-2">
-            {TRANSFORMATIONS.map((t, i) => (
-              <Reveal key={t.id} delay={i * 0.12}>
-                <BeforeAfter before={t.before} after={t.after} label={t.label} note={t.note} />
-              </Reveal>
-            ))}
-          </div>
         </div>
       </section>
 

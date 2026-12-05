@@ -76,10 +76,10 @@ export default function ServicesPage() {
           <Reveal>
             <div className="group relative mx-auto max-w-md overflow-hidden rounded-3xl shadow-lift">
               <Image
-                src="/images/honey-plaid-bandana.webp"
-                alt="Honey, a cream dog with a soft, fluffy coat in a plaid bandana"
-                width={1538}
-                height={2048}
+                src="/gallery/cream-trim.webp"
+                alt="A cream dog with long ears and a freshly trimmed coat"
+                width={1179}
+                height={1156}
                 sizes="(max-width: 1024px) 90vw, 448px"
                 className="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-105"
               />

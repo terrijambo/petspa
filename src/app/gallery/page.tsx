@@ -4,8 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { PageHeader } from "@/components/PageHeader";
 import { GalleryGrid } from "@/components/GalleryGrid";
-import { BeforeAfter } from "@/components/BeforeAfter";
-import { PHOTOS, TRANSFORMATIONS } from "@/lib/site";
+import { PHOTOS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Gallery",
@@ -20,7 +19,7 @@ export default function GalleryPage() {
       <PageHeader
         eyebrow="Brag book"
         title="Fresh cuts & happy faces"
-        lede="Photographed on the table at the salon in Colchester, Vermont. Tap any photo for a closer look."
+        lede="Tap a photo for a closer look, or watch a groom in progress below."
       />
 
       <section className="py-14">
@@ -31,19 +30,22 @@ export default function GalleryPage() {
 
       <section className="bg-sand/60 py-14">
         <div className="mx-auto max-w-5xl px-6">
-          <Reveal className="mb-10 text-center">
-            <p className="font-hand text-2xl text-honey-deep">Before &amp; after</p>
-            <h2 className="font-display text-3xl font-semibold sm:text-4xl">
-              Drag to see the difference
-            </h2>
-          </Reveal>
-          <div className="mx-auto grid max-w-xl gap-8 sm:grid-cols-2">
-            {TRANSFORMATIONS.map((t, i) => (
-              <Reveal key={t.id} delay={i * 0.12}>
-                <BeforeAfter before={t.before} after={t.after} label={t.label} note={t.note} />
-              </Reveal>
-            ))}
-          </div>
+          <figure className="mx-auto max-w-sm">
+            <figcaption className="mb-5 text-center font-display text-3xl font-semibold">
+              On the grooming table
+            </figcaption>
+            <video
+              controls
+              playsInline
+              preload="metadata"
+              aria-label="Grooming a white dog at Pet Spa & Grooming"
+              poster="/gallery/grooming-poster.jpg"
+              src="/gallery/grooming.mp4"
+              width={720}
+              height={1280}
+              className="mx-auto max-h-[75svh] w-auto max-w-full rounded-2xl"
+            />
+          </figure>
           <Reveal className="mt-12 text-center">
             <p className="font-hand text-2xl text-plum-deep">Want yours on this wall?</p>
             <Link

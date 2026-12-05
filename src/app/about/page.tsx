@@ -44,10 +44,10 @@ export default function AboutPage() {
             <div className="relative mx-auto max-w-md">
               <div className="overflow-hidden rounded-3xl shadow-lift">
                 <Image
-                  src="/images/poodle-black-bows.webp"
-                  alt="A black standard poodle with bows in its topknot"
-                  width={520}
-                  height={390}
+                  src="/gallery/salon-portrait.webp"
+                  alt="A groomer beside a cream dog wearing a bandana"
+                  width={1200}
+                  height={1600}
                   sizes="(max-width: 1024px) 90vw, 448px"
                   className="w-full object-cover"
                 />
