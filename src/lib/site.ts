@@ -213,31 +213,33 @@ export const TEAM: TeamMember[] = [
 export type Photo = {
   src: string;
   alt: string;
+  descriptor: string;
+  takenOn?: string; // Original camera date, in YYYY-MM-DD format.
   w: number;
   h: number;
 };
 
 export const PHOTOS: Photo[] = [
-  { src: "/gallery/gingham-spaniel.webp", alt: "A golden spaniel wearing a mint gingham bandana", w: 715, h: 748 },
-  { src: "/gallery/poodle-pink-bows.webp", alt: "A brown poodle with bright pink bows beside its topknot", w: 786, h: 1600 },
-  { src: "/gallery/blue-eyed-dog.webp", alt: "A blue-eyed dog with a mottled coat and an orange bandana", w: 1179, h: 1319 },
-  { src: "/gallery/salon-portrait.webp", alt: "A groomer beside a cream dog wearing a bandana", w: 1200, h: 1600 },
-  { src: "/gallery/plaid-doodle.webp", alt: "A cream dog standing in a pastel plaid bandana", w: 1179, h: 879 },
-  { src: "/gallery/brush-helper.webp", alt: "A small black and tan dog carrying a green grooming brush", w: 1179, h: 1241 },
-  { src: "/gallery/paw-trim.webp", alt: "A groomer holding a black dog’s paw during a nail trim", w: 1068, h: 1089 },
-  { src: "/gallery/dark-dogs.webp", alt: "Two dark-coated dogs standing together on a grooming table", w: 1200, h: 1600 },
-  { src: "/gallery/yorkie-bow.webp", alt: "A small terrier with a pink bow on the grooming table", w: 1200, h: 1600 },
-  { src: "/gallery/golden-side.webp", alt: "A golden dog standing in profile after a trim", w: 1600, h: 1200 },
-  { src: "/gallery/dog-plaid.webp", alt: "A small cream dog facing the camera in a plaid bandana", w: 1200, h: 1600 },
-  { src: "/gallery/little-dog-cuddles.webp", alt: "A small dog being held by the salon window", w: 1200, h: 1600 },
-  { src: "/gallery/apricot-portrait.webp", alt: "An apricot dog sitting on the grooming table", w: 1200, h: 1600 },
-  { src: "/gallery/pastel-plaid.webp", alt: "A golden dog on a green lead wearing a pastel plaid bandana", w: 917, h: 1600 },
-  { src: "/gallery/cream-trim.webp", alt: "A cream dog with long ears and a freshly trimmed coat", w: 1179, h: 1156 },
-  { src: "/gallery/black-white-trim.webp", alt: "A black dog with a white chest wearing a pink bandana", w: 1179, h: 1291 },
-  { src: "/gallery/wicker-chair.webp", alt: "A cream dog sitting on a wicker chair by the window", w: 1179, h: 1430 },
-  { src: "/gallery/tartan-yorkie.webp", alt: "A Yorkie standing in a red tartan bandana", w: 1179, h: 1079 },
-  { src: "/gallery/chocolate-plaid.webp", alt: "A chocolate dog in profile wearing a green plaid bandana", w: 1600, h: 1400 },
-  { src: "/gallery/powder-blue.webp", alt: "A cream dog sitting on the table in a powder-blue bandana", w: 1200, h: 1600 },
+  { src: "/gallery/gingham-spaniel.webp", alt: "A golden spaniel wearing a mint gingham bandana", descriptor: "Dapper", w: 715, h: 748 },
+  { src: "/gallery/poodle-pink-bows.webp", alt: "A brown poodle with bright pink bows beside its topknot", descriptor: "Fancy", w: 786, h: 1600 },
+  { src: "/gallery/blue-eyed-dog.webp", alt: "A blue-eyed dog with a mottled coat and an orange bandana", descriptor: "Bright", w: 1179, h: 1319 },
+  { src: "/gallery/salon-portrait.webp", alt: "A groomer beside a cream dog wearing a bandana", descriptor: "Together", takenOn: "2024-11-20", w: 1200, h: 1600 },
+  { src: "/gallery/plaid-doodle.webp", alt: "A cream dog standing in a pastel plaid bandana", descriptor: "Tidy", w: 1179, h: 879 },
+  { src: "/gallery/brush-helper.webp", alt: "A small black and tan dog carrying a green grooming brush", descriptor: "Helpful", w: 1179, h: 1241 },
+  { src: "/gallery/paw-trim.webp", alt: "A groomer holding a black dog’s paw during a nail trim", descriptor: "Patient", w: 1068, h: 1089 },
+  { src: "/gallery/dark-dogs.webp", alt: "Two dark-coated dogs standing together on a grooming table", descriptor: "Buddies", takenOn: "2024-07-11", w: 1200, h: 1600 },
+  { src: "/gallery/yorkie-bow.webp", alt: "A small terrier with a pink bow on the grooming table", descriptor: "Petite", takenOn: "2024-08-13", w: 1200, h: 1600 },
+  { src: "/gallery/golden-side.webp", alt: "A golden dog standing in profile after a trim", descriptor: "Golden", takenOn: "2024-10-15", w: 1600, h: 1200 },
+  { src: "/gallery/dog-plaid.webp", alt: "A small cream dog facing the camera in a plaid bandana", descriptor: "Curious", takenOn: "2024-12-19", w: 1200, h: 1600 },
+  { src: "/gallery/little-dog-cuddles.webp", alt: "A small dog being held by the salon window", descriptor: "Snuggly", takenOn: "2025-02-05", w: 1200, h: 1600 },
+  { src: "/gallery/apricot-portrait.webp", alt: "An apricot dog sitting on the grooming table", descriptor: "Sweet", takenOn: "2025-10-22", w: 1200, h: 1600 },
+  { src: "/gallery/pastel-plaid.webp", alt: "A golden dog on a green lead wearing a pastel plaid bandana", descriptor: "Cheery", w: 917, h: 1600 },
+  { src: "/gallery/cream-trim.webp", alt: "A cream dog with long ears and a freshly trimmed coat", descriptor: "Fluffy", w: 1179, h: 1156 },
+  { src: "/gallery/black-white-trim.webp", alt: "A black dog with a white chest wearing a pink bandana", descriptor: "Shaggy", w: 1179, h: 1291 },
+  { src: "/gallery/wicker-chair.webp", alt: "A cream dog sitting on a wicker chair by the window", descriptor: "Cozy", w: 1179, h: 1430 },
+  { src: "/gallery/tartan-yorkie.webp", alt: "A Yorkie standing in a red tartan bandana", descriptor: "Perky", w: 1179, h: 1079 },
+  { src: "/gallery/chocolate-plaid.webp", alt: "A chocolate dog in profile wearing a green plaid bandana", descriptor: "Velvety", w: 1600, h: 1400 },
+  { src: "/gallery/powder-blue.webp", alt: "A cream dog sitting on the table in a powder-blue bandana", descriptor: "Soft", w: 1200, h: 1600 },
 ];
 
 /* ------------------------------------------------------------- reviews --- */

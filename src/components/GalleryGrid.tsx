@@ -6,9 +6,17 @@ import { AnimatePresence, motion } from "motion/react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import type { Photo } from "@/lib/site";
 
+const captionDate = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
 /** Responsive photo grid with a built-in lightbox (arrow keys + swipe-ish). */
 export function GalleryGrid({ photos }: { photos: Photo[] }) {
   const [active, setActive] = useState<number | null>(null);
+  const activePhoto = active === null ? undefined : photos[active];
 
   const step = useCallback(
     (dir: 1 | -1) =>
@@ -58,7 +66,7 @@ export function GalleryGrid({ photos }: { photos: Photo[] }) {
       </div>
 
       <AnimatePresence>
-        {active !== null && photos[active] && (
+        {activePhoto && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -87,7 +95,7 @@ export function GalleryGrid({ photos }: { photos: Photo[] }) {
               <ChevronLeft className="h-6 w-6" />
             </button>
             <motion.figure
-              key={active}
+              key={activePhoto.src}
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.3 }}
@@ -95,15 +103,23 @@ export function GalleryGrid({ photos }: { photos: Photo[] }) {
               onClick={(e) => e.stopPropagation()}
             >
               <Image
-                src={photos[active].src}
-                alt={photos[active].alt}
-                width={photos[active].w}
-                height={photos[active].h}
+                src={activePhoto.src}
+                alt={activePhoto.alt}
+                width={activePhoto.w}
+                height={activePhoto.h}
                 sizes="(max-width: 896px) 92vw, 896px"
                 className="max-h-[78vh] w-auto rounded-2xl object-contain shadow-lift"
               />
               <figcaption className="mt-3 text-center font-hand text-2xl text-white/90">
-                {photos[active].alt}
+                {activePhoto.descriptor}
+                {activePhoto.takenOn && (
+                  <>
+                    {" · "}
+                    <time dateTime={activePhoto.takenOn}>
+                      {captionDate.format(new Date(activePhoto.takenOn))}
+                    </time>
+                  </>
+                )}
               </figcaption>
             </motion.figure>
             <button
