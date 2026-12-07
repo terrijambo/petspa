@@ -30,11 +30,7 @@ export const BUSINESS = {
   geo: { lat: 44.5076031, lng: -73.1484285 },
   rating: 4.8,
   reviewCount: 50,
-  /**
-   * CONFIRM: the original site claims "over 40 years" in three places and
-   * "over 50 years" in two others. We lead with the conservative number.
-   */
-  yearsCombined: 40,
+  combinedExperience: "Nearly 50 years",
 } as const;
 
 /** From the payment icons on the original contact page. */
@@ -134,12 +130,12 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "pawdicure",
-    name: "Pawdicure",
+    name: "Nail Trim & Paw Care",
     blurb:
       "Nails trimmed, pads tidied, feet shaped. Patient hands for dogs who would rather not.",
     tag: "Nails & feet",
     image: "/gallery/paw-trim.webp",
-    imageAlt: "A groomer holding a black dog’s paw during a nail trim",
+    imageAlt: "A groomer trimming a black Labrador’s nails",
   },
   {
     slug: "bandanas-bows",
@@ -184,23 +180,22 @@ export type TeamMember = {
 };
 
 /**
- * CONFIRM: the original site only publishes Jennifer's biography. Everyone
- * else is kept deliberately brief rather than inventing details.
+ * The co-owners confirmed their grooming experience. Other team bios are
+ * kept brief until confirmed.
  */
 export const TEAM: TeamMember[] = [
   {
     name: "Jennifer",
     role: "Co-owner & Groomer",
     bio: [
-      "Co-owner Jennifer has more than twelve years of experience in professional dog grooming for large and small canines. Before that, she gained two years of experience in pure dog bathing.",
+      "Jennifer has nearly 25 years of professional dog grooming experience with dogs large and small. She got her start bathing dogs for a couple of years before becoming a groomer.",
       "Co-owning and working at Pet Spa & Grooming has fulfilled a dream Jennifer has had for many years. She has always enjoyed working with animals, and she truly has a heart for horses. Currently, she owns two horses and is highly skilled in training and grooming them. In addition to horses, Jennifer is the proud owner of five dogs and two cats.",
     ],
   },
   {
     name: "Melinda",
     role: "Co-owner & Groomer",
-    // CONFIRM: no published bio for Melinda (clients know her as Mindy).
-    bio: [],
+    bio: ["Melinda, known to clients as Mindy, has 23 years of dog grooming experience."],
   },
   { name: "Alberta", role: "Groomer", bio: [] },
   // CONFIRM: roles for Myah and Ashley.

@@ -36,7 +36,7 @@ export default function HomePage() {
           </Reveal>
           <Reveal delay={0.3}>
             <p className="text-balance mx-auto mt-5 max-w-xl text-lg leading-relaxed text-white/85">
-              Over {BUSINESS.yearsCombined} years of combined experience in a quiet, clean and
+              {BUSINESS.combinedExperience} of combined experience in a quiet, clean and
               intimate salon. Your dog gets the whole room — and our whole attention.
             </p>
           </Reveal>
@@ -99,7 +99,7 @@ export default function HomePage() {
               },
               {
                 icon: Award,
-                title: `${BUSINESS.yearsCombined}+ years combined`,
+                title: `${BUSINESS.combinedExperience} combined`,
                 text: "A talented team of stylists with decades of combined expertise in dog grooming — large and small canines alike.",
               },
               {

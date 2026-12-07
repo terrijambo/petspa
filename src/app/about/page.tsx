@@ -8,7 +8,7 @@ import { BUSINESS, TEAM, TEAM_INTRO, WHO_WE_ARE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: `Meet the groomers behind Pet Spa & Grooming in Colchester, Vermont — over ${BUSINESS.yearsCombined} years of combined experience in a quiet, clean and intimate salon.`,
+  description: `Meet the groomers behind Pet Spa & Grooming in Colchester, Vermont — ${BUSINESS.combinedExperience.toLowerCase()} of combined experience in a quiet, clean and intimate salon.`,
   alternates: { canonical: "/about" },
 };
 

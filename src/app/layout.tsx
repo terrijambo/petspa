@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     default: `${BUSINESS.name} — Dog Grooming in Colchester, VT`,
     template: `%s · ${BUSINESS.name}`,
   },
-  description: `Over ${BUSINESS.yearsCombined} years of combined experience. ${BUSINESS.name} is a quiet, clean and intimate dog grooming salon at ${BUSINESS.neighborhood} in Colchester, Vermont. Call ${BUSINESS.phone}.`,
+  description: `${BUSINESS.combinedExperience} of combined experience. ${BUSINESS.name} is a quiet, clean and intimate dog grooming salon at ${BUSINESS.neighborhood} in Colchester, Vermont. Call ${BUSINESS.phone}.`,
   keywords: [
     "dog grooming Colchester VT",
     "pet grooming Burlington Vermont",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     siteName: BUSINESS.name,
     url: SITE_URL,
     title: `${BUSINESS.name} — Dog Grooming in Colchester, VT`,
-    description: `A quiet, clean and intimate dog grooming salon at ${BUSINESS.neighborhood}. Over ${BUSINESS.yearsCombined} years of combined experience.`,
+    description: `A quiet, clean and intimate dog grooming salon at ${BUSINESS.neighborhood}. ${BUSINESS.combinedExperience} of combined experience.`,
     images: [{ url: "/gallery/chocolate-plaid.webp", width: 1600, height: 1400 }],
   },
   alternates: { canonical: "/" },

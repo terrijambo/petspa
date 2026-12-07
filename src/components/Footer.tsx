@@ -18,8 +18,8 @@ export function Footer() {
             <p className="font-display text-lg font-semibold text-white">{BUSINESS.name}</p>
           </div>
           <p className="max-w-xs text-sm leading-relaxed text-plum-light">
-            Dog grooming at its finest — a quiet, clean and intimate salon at {BUSINESS.neighborhood}
-            , with over {BUSINESS.yearsCombined} years of combined experience.
+            Dog grooming at its finest — a quiet, clean and intimate salon at {BUSINESS.neighborhood},
+            with {BUSINESS.combinedExperience.toLowerCase()} of combined experience.
           </p>
         </div>
 

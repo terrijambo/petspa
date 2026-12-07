@@ -16,7 +16,7 @@ import {
 export const metadata: Metadata = {
   title: "Dog Grooming Services",
   description:
-    "Specialized dog grooming in Colchester, Vermont — salon bath, tearless blueberry facial, hydro massage, deep conditioning, Greek yogurt shampoo, pawdicure and handmade bandanas & bows.",
+    "Specialized dog grooming in Colchester, Vermont — salon bath, tearless blueberry facial, hydro massage, deep conditioning, Greek yogurt shampoo, nail trims and handmade bandanas & bows.",
   alternates: { canonical: "/services" },
 };
 
